@@ -1,0 +1,300 @@
+Starting Viral Cuts SaaS Engine...
+Initializing Transcriber...
+Initialized Transcriber with WhisperX API at http://localhost:9000
+Transcriber initialized successfully!
+Initializing SmartCropper...
+SmartCropper initialized successfully!
+Initializing ViralCutsCrew...
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING:root:Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING:root:Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+ViralCutsCrew initialized successfully!
+Initializing SeoCrew...
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING:root:Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING:root:Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+SeoCrew initialized successfully!
+
+Processing C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4...
+Transcribing C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 via WhisperX API...
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1764091651.775504   19068 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Transcription complete. Found 1449 segments.
+Analyzing content for viral clips...
++-------------------------- Crew Execution Started ---------------------------+
+|                                                                             |
+|  Crew Execution Started                                                     |
+|  Name: crew                                                                 |
+|  ID: 7c5ba10b-3dce-414f-b512-cfaad0e62944                                   |
+|  Tool Args:                                                                 |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
++-----------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
++------------------------------ Task Completion ------------------------------+
+|                                                                             |
+|  Task Completed                                                             |
+|  Name: select_viral_clips                                                   |
+|  Agent: Viral Content Expert & Video Editor                                 |
+|                                                                             |
+|  Tool Args:                                                                 |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
+DEBUG: Crew returned type: <class 'crewai.crews.crew_output.CrewOutput'>+-
+-----------------------------DEBUG: Crew result: ```json
+[
+    {
+        "start_time": 0.03,
+        "end_time": 21.87,
+        "title": "Why Pessimists Never Succeed!",
+        "virality_score": 9,
+        "reasoning": "The speaker powerfully challenges the notion of pessimism, making a bold statement that captivates anyone interested in entrepreneurial success. This moment captures an emotional peak and gets straight to the point, perfect for motivating social media users."
+    },
+    {
+        "start_time": 45.37,
+        "end_time": 47.89,
+        "title": "Sales: The Life or Death of Your Business!",
+        "virality_score": 8,
+        "reasoning": "In this clip, the urgency of sales is emphasized in a direct and impactful way, likely to resonate with business owners. It puts pressure on the reality of entrepreneurship, urging viewers to reflect on their priorities."
+    },
+    {
+        "start_time": 438.28,
+        "end_time": 440.40,
+        "title": "The Key to Enduring as an Entrepreneur",
+        "virality_score": 7,
+        "reasoning": "This clip shares an important life lesson from an experienced entrepreneur about the emotional challenges of retirement and the continuous need for purpose. It adds depth to the journey of being an entrepreneur and appeals to aspiring business leaders."
+    },
+    {
+        "start_time": 36.80,
+        "end_time": 38.40,
+        "title": "Become a Solution Maker!",
+        "virality_score": 8,
+        "reasoning": "This excerpt motivates listeners to shift their mindset from focusing on problems to being solution-oriented, which is empowering and relatable for anyone facing challenges in their professional journey."
+    },
+    {
+        "start_time": 299.00,
+        "end_time": 302.90,
+        "title": "Empowering Entrepreneurs in Crisis",
+        "virality_score": 7,
+        "reasoning": "This clip emphasizes understanding the struggles of entrepreneurs while discussing their importance in society. It resonates strongly with current economic realities and creates a connection with those in the hustle to succeed."
+    }
+]
+```
+DEBUG: Cleaned result: 
+[
+    {
+        "start_time": 0.03,
+        "end_time": 21.87,
+        "title": "Why Pessimists Never Succeed!",
+        "virality_score": 9,
+        "reasoning": "The speaker powerfully challenges the notion of pessimism, making a bold statement that captivates anyone interested in entrepreneurial success. This moment captures an emotional peak and gets straight to the point, perfect for motivating social media users."
+    },
+    {
+        "start_time": 45.37,
+        "end_time": 47.89,
+        "title": "Sales: The Life or Death of Your Business!",
+        "virality_score": 8,
+        "reasoning": "In this clip, the urgency of sales is emphasized in a direct and impactful way, likely to resonate with business owners. It puts pressure on the reality of entrepreneurship, urging viewers to reflect on their priorities."
+    },
+    {
+        "start_time": 438.28,
+        "end_time": 440.40,
+        "title": "The Key to Enduring as an Entrepreneur",
+        "virality_score": 7,
+        "reasoning": "This clip shares an important life lesson from an experienced entrepreneur about the emotional challenges of retirement and the continuous need for purpose. It adds depth to the journey of being an entrepreneur and appeals to aspiring business leaders."
+    },
+    {
+        "start_time": 36.80,
+        "end_time": 38.40,
+        "title": "Become a Solution Maker!",
+        "virality_score": 8,
+        "reasoning": "This excerpt motivates listeners to shift their mindset from focusing on problems to being solution-oriented, which is empowering and relatable for anyone facing challenges in their professional journey."
+    },
+    {
+        "start_time": 299.00,
+        "end_time": 302.90,
+        "title": "Empowering Entrepreneurs in Crisis",
+        "virality_score": 7,
+        "reasoning": "This clip emphasizes understanding the struggles of entrepreneurs while discussing their importance in society. It resonates strongly with current economic realities and creates a connection with those in the hustle to succeed."
+    }
+]
+
+DEBUG: Parsed clips_data type: <class 'list'>
+ Crew Completion DEBUG: Parsed clips_data: [{'start_time': 0.03, 'end_time': 21.87, 'title': 'Why Pessimists Never Succeed!', 'virality_score': 9, 'reasoning': 'The speaker powerfully challenges the notion of pessimism, making a bold statement that captivates anyone interested in entrepreneurial success. This moment captures an emotional peak and gets straight to the point, perfect for motivating social media users.'}, {'start_time': 45.37, 'end_time': 47.89, 'title': 'Sales: The Life or Death of Your Business!', 'virality_score': 8, 'reasoning': 'In this clip, the urgency of sales is emphasized in a direct and impactful way, likely to resonate with business owners. It puts pressure on the reality of entrepreneurship, urging viewers to reflect on their priorities.'}, {'start_time': 438.28, 'end_time': 440.4, 'title': 'The Key to Enduring as an Entrepreneur', 'virality_score': 7, 'reasoning': 'This clip shares an important life lesson from an experienced entrepreneur about the emotional challenges of retirement and the continuous need for purpose. It adds depth to the journey of being an entrepreneur and appeals to aspiring business leaders.'}, {'start_time': 36.8, 'end_time': 38.4, 'title': 'Become a Solution Maker!', 'virality_score': 8, 'reasoning': 'This excerpt motivates listeners to shift their mindset from focusing on problems to being solution-oriented, which is empowering and relatable for anyone facing challenges in their professional journey.'}, {'start_time': 299.0, 'end_time': 302.9, 'title': 'Empowering Entrepreneurs in Crisis', 'virality_score': 7, 'reasoning': 'This clip emphasizes understanding the struggles of entrepreneurs while discussing their importance in society. It resonates strongly with current economic realities and creates a connection with those in the hustle to succeed.'}]
+Found 5 clips. Starting editing and SEO generation...
+------------------------------+
+|                                                                             |
+|  Crew Execution Completed                                                 Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_Why_Pessimists_Never_Succeed_SEO.txt...
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (0.03 - 21.87)
+  |
+|  Name: crew                                                                 |
+|  ID: 7c5ba10b-3dce-414f-b512-cfaad0e62944                                   |
+|  Tool Args:                                                                 |
+|  Final Output: ```json                                                      |
+|  [                                                                          |
+|      {                                                                      |
+|          "start_time": 0.03,                                                |
+|          "end_time": 21.87,                                                 |
+|          "title": "Why Pessimists Never Succeed!",                          |
+|          "virality_score": 9,                                               |
+|          "reasoning": "The speaker powerfully challenges the notion of      |
+|  pessimism, making a bold statement that captivates anyone interested in    |
+|  entrepreneurial success. This moment captures an emotional peak and gets   |
+|  straight to the point, perfect for motivating social media users."         |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 45.37,                                               |
+|          "end_time": 47.89,                                                 |
+|          "title": "Sales: The Life or Death of Your Business!",             |
+|          "virality_score": 8,                                               |
+|          "reasoning": "In this clip, the urgency of sales is emphasized in  |
+|  a direct and impactful way, likely to resonate with business owners. It    |
+|  puts pressure on the reality of entrepreneurship, urging viewers to        |
+|  reflect on their priorities."                                              |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 438.28,                                              |
+|          "end_time": 440.40,                                                |
+|          "title": "The Key to Enduring as an Entrepreneur",                 |
+|          "virality_score": 7,                                               |
+|          "reasoning": "This clip shares an important life lesson from an    |
+|  experienced entrepreneur about the emotional challenges of retirement and  |
+|  the continuous need for purpose. It adds depth to the journey of being an  |
+|  entrepreneur and appeals to aspiring business leaders."                    |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 36.80,                                               |
+|          "end_time": 38.40,                                                 |
+|          "title": "Become a Solution Maker!",                               |
+|          "virality_score": 8,                                               |
+|          "reasoning": "This excerpt motivates listeners to shift their      |
+|  mindset from focusing on problems to being solution-oriented, which is     |
+|  empowering and relatable for anyone facing challenges in their             |
+|  professional journey."                                                     |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 299.00,                                              |
+|          "end_time": 302.90,                                                |
+|          "title": "Empowering Entrepreneurs in Crisis",                     |
+|          "virality_score": 7,                                               |
+|          "reasoning": "This clip emphasizes understanding the struggles of  |
+|  entrepreneurs while discussing their importance in society. It resonates   |
+|  strongly with current economic realities and creates a connection with     |
+|  those in the hustle to succeed."                                           |
+|      }                                                                      |
+|  ]                                                                          |
+|  ```                                                                        |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
++------------------------------ Tracing Status -------------------------------+
+|                                                                             |
+|  Info: Tracing is disabled.                                                 |
+|                                                                             |
+|  To enable tracing, do any one of these:                                    |
+|  ò Set tracing=True in your Crew/Flow code                                  |
+|  ò Set CREWAI_TRACING_ENABLED=true in your project's .env file              |
+|  ò Run: crewai traces enable                                                |
+|                                                                             |
++-----------------------------------------------------------------------------+
++-----------------------------[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\U0001f916' in position 1: character maps to <undefined>
+[CrewAIEventsBus+-]---------------------------- Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_llm_call_started: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+Failed to process clip 1: SmartCropper.process_video.<locals>.crop_filter() missing 1 required positional argument: 't'
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_Sales_The_Life_or_Death_of_Your_Business_SEO.txt...
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (45.37 - 47.89)
+[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\U0001f680' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+Failed to process clip 2: SmartCropper.process_video.<locals>.crop_filter() missing 1 required positional argument: 't'
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_The_Key_to_Enduring_as_an_Entrepreneur_SEO.txt...Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (438.28 - 440.4)
+
+[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+Failed to process clip 3: SmartCropper.process_video.<locals>.crop_filter() missing 1 required positional argument: 't'
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (36.8 - 38.4)
+Failed to process clip 4: SmartCropper.process_video.<locals>.crop_filter() missing 1 required positional argument: 't'
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (299.0 - 302.9)
+Failed to process clip 5: SmartCropper.process_video.<locals>.crop_filter() missing 1 required positional argument: 't'
+
+Video processing complete. Waiting for any remaining SEO tasks...
++-----------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_Sales_The_Life_or_Death_of_Your_Business_SEO.txt
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Become_a_Solution_Maker_SEO.txt...
+[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\u2705' in position 0: character maps to 
+<undefined>
++-----------------------------[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_Why_Pessimists_Never_Succeed_SEO.txt
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Empowering_Entrepreneurs_in_Crisis_SEO.txt...
+[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_llm_call_started: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
++---------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\u2705' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
++-----------------------------[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefinedSEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_The_Key_to_Enduring_as_an_Entrepreneur_SEO.txt
+>
++---------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\u2705' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Become_a_Solution_Maker_SEO.txt
++---------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\u2705' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
++-----------------------------[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Empowering_Entrepreneurs_in_Crisis_SEO.txt
+All processing complete!

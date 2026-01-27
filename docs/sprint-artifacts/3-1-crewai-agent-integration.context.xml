@@ -1,0 +1,123 @@
+<story-context id="3-1-crewai-agent-integration.context" v="1.0">
+  <metadata>
+    <epicId>3</epicId>
+    <storyId>1</storyId>
+    <title>CrewAI Agent Integration</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-05</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/3-1-crewai-agent-integration.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>the AI agents to analyze the transcript and select viral clips</iWant>
+    <soThat>I don't have to manually edit the video</soThat>
+    <tasks>
+      - Task 1: Implement Analysis Logic Integration (AC: 1, 2, 4)
+      - Task 2: Update Job State Machine (AC: 3)
+      - Task 3: Integrate into Orchestrator Pipeline (AC: 3, 5)
+      - Task 4: Testing (AC: 1-5)
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    1. Agent Execution: The Orchestrator successfully triggers the CrewAI agents from `projeto_cortes` (reusing existing agent logic) to analyze the transcript.
+    2. Viral Segment Selection: The agents output a structured list of selected time ranges (start, end) identifying viral segments.
+    3. State Transitions: Job status transitions to `ANALYZING` when the agent process starts, and to `ANALYZED` upon successful completion.
+    4. Log Capture: Agent execution logs are captured and directed to `backend/logs/app.log` (or similar) for debugging.
+    5. Error Handling: Agent failures (e.g., API errors, parsing failures) result in a `FAILED` job status and a descriptive error message.
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>Epic Breakdown</title>
+        <section>Epic 3: Intelligent Cutting Pipeline</section>
+        <snippet>Goal: Integrate the core AI logic (CrewAI) to select and cut viral segments. Story 3.1: CrewAI Agent Integration.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Epic to Architecture Mapping</section>
+        <snippet>E3: Viral Cuts Generation - `projeto_cortes` handles video download, WhisperX transcription, and CrewAI cutting.</snippet>
+      </doc>
+      <doc>
+        <path>docs/PRD.md</path>
+        <title>Product Requirements Document</title>
+        <section>Video Processing Pipeline</section>
+        <snippet>FR13: Curation (CrewAI): The system uses the existing CrewAI agents (from `projeto_cortes`) to analyze the transcript and select viral-worthy segments.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <item>
+        <path>projeto_cortes/src/viral_cuts/crew.py</path>
+        <kind>class</kind>
+        <symbol>ViralCutsCrew</symbol>
+        <lines>13-48</lines>
+        <reason>Defines the CrewAI crew and agents for viral content selection. This is the core logic to be integrated.</reason>
+      </item>
+      <item>
+        <path>projeto_cortes/src/viral_cuts/config/agents_viral.yaml</path>
+        <kind>config</kind>
+        <symbol>viral_content_expert</symbol>
+        <reason>Configuration for the viral content expert agent.</reason>
+      </item>
+      <item>
+        <path>projeto_cortes/src/viral_cuts/config/tasks_viral.yaml</path>
+        <kind>config</kind>
+        <symbol>select_viral_clips</symbol>
+        <reason>Configuration for the task to select viral clips, including output file definition.</reason>
+      </item>
+      <item>
+        <path>backend/services/transcription.py</path>
+        <kind>class</kind>
+        <symbol>TranscriptionService</symbol>
+        <lines>22-88</lines>
+        <reason>Reference implementation for importing `projeto_cortes` modules using `sys.path` modification.</reason>
+      </item>
+    </code>
+    <dependencies>
+      <dep>crewai</dep>
+      <dep>langchain_google_genai</dep>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    - Must reuse existing `projeto_cortes` code without rewriting core logic.
+    - Must use `sys.path` modification pattern for imports as established in `TranscriptionService`.
+    - Must handle CrewAI output parsing (likely JSON from `viral_clips.json`).
+    - Must ensure API keys (GOOGLE_API_KEY) are available in the environment.
+    - Must not block the main event loop (consider threadpool or async execution if possible).
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <name>ViralCutsCrew.crew().kickoff()</name>
+      <kind>Method</kind>
+      <signature>def kickoff(self, inputs: Dict[str, Any]) -> str</signature>
+      <path>crewai/crew.py</path>
+    </interface>
+    <interface>
+      <name>Viral Clips Output</name>
+      <kind>File</kind>
+      <signature>viral_clips.json</signature>
+      <path>projeto_cortes/src/viral_cuts/config/tasks_viral.yaml</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>
+      Use `pytest` for backend testing. Create integration tests that mock the `ViralCutsCrew` to verify the orchestration logic without making actual API calls during testing.
+    </standards>
+    <locations>
+      backend/tests/
+    </locations>
+    <ideas>
+      - Test successful agent execution and output parsing.
+      - Test failure scenarios (agent error, empty output).
+      - Test state transitions (ANALYZING -> ANALYZED).
+    </ideas>
+  </tests>
+</story-context>

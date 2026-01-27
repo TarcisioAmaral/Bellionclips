@@ -1,0 +1,296 @@
+Starting Viral Cuts SaaS Engine...
+Initializing Transcriber...
+Initialized Transcriber with WhisperX API at http://localhost:9000
+Transcriber initialized successfully!
+Initializing SmartCropper...
+SmartCropper initialized successfully!
+Initializing ViralCutsCrew...
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING:root:Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING:root:Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+ViralCutsCrew initialized successfully!
+Initializing SeoCrew...
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING:root:Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING:root:Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+SeoCrew initialized successfully!
+
+Processing C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4...
+Transcribing C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 via WhisperX API...
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1764091137.766859   36184 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Transcription complete. Found 1449 segments.
+Analyzing content for viral clips...
++-------------------------- Crew Execution Started ---------------------------+
+|                                                                             |
+|  Crew Execution Started                                                     |
+|  Name: crew                                                                 |
+|  ID: 7c6aca9d-59fa-4a70-a75b-ab1086f77994                                   |
+|  Tool Args:                                                                 |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
++-----------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
++------------------------------ Task Completion ------------------------------+
+|                                                                             |
+|  Task Completed                                                             |
+|  Name: select_viral_clips                                                   |
+|  Agent: Viral Content Expert & Video Editor                                 |
+|                                                                             |
+|  Tool Args:                                                                 |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
+DEBUG: Crew returned type: <class 'crewai.crews.crew_output.CrewOutput'>
+DEBUG: Crew result: ```json
+[
+    {
+        "start_time": 0.03,
+        "end_time": 21.87,
+        "title": "No Pessimists, No Success!",
+        "virality_score": 9,
+        "reasoning": "The bold statement that pessimists can't succeed captures attention immediately and resonates with anyone facing challenges, making it shareable."
+    },
+    {
+        "start_time": 45.37,
+        "end_time": 47.89,
+        "title": "Sales: The Heart of Business!",
+        "virality_score": 8,
+        "reasoning": "This clip emphasizes the importance of sales in a business context, appealing to entrepreneurs and those in sales roles, motivating them to prioritize revenue."
+    },
+    {
+        "start_time": 167.14,
+        "end_time": 167.65,
+        "title": "Strong Culture = Strong Business!",
+        "virality_score": 7,
+        "reasoning": "The connection between a strong corporate culture and business success is a hot topic, making this clip relatable to many business-minded individuals."
+    },
+    {
+        "start_time": 252.81,
+        "end_time": 254.58,
+        "title": "Cultural Misalignment? Cut It Out!",
+        "virality_score": 8,
+        "reasoning": "The advice to remove misaligned employees to improve culture is provocative and could lead to discussions about leadership and HR practices."
+    },
+    {
+        "start_time": 3105.73,
+        "end_time": 3136.01,
+        "title": "Execution Over Planning!",
+        "virality_score": 9,
+        "reasoning": "This assertion that execution is more vital than planning strikes a chord with many entrepreneurs who struggle with implementation, making it inspirational."
+    }
+]
+```
++-DEBUG: Cleaned result: 
+[
+    {
+        "start_time": 0.03,
+        "end_time": 21.87,
+        "title": "No Pessimists, No Success!",
+        "virality_score": 9,
+        "reasoning": "The bold statement that pessimists can't succeed captures attention immediately and resonates with anyone facing challenges, making it shareable."
+    },
+    {
+        "start_time": 45.37,
+        "end_time": 47.89,
+        "title": "Sales: The Heart of Business!",
+        "virality_score": 8,
+        "reasoning": "This clip emphasizes the importance of sales in a business context, appealing to entrepreneurs and those in sales roles, motivating them to prioritize revenue."
+    },
+    {
+        "start_time": 167.14,
+        "end_time": 167.65,
+        "title": "Strong Culture = Strong Business!",
+        "virality_score": 7,
+        "reasoning": "The connection between a strong corporate culture and business success is a hot topic, making this clip relatable to many business-minded individuals."
+    },
+    {
+        "start_time": 252.81,
+        "end_time": 254.58,
+        "title": "Cultural Misalignment? Cut It Out!",
+        "virality_score": 8,
+        "reasoning": "The advice to remove misaligned employees to improve culture is provocative and could lead to discussions about leadership and HR practices."
+    },
+    {
+        "start_time": 3105.73,
+        "end_time": 3136.01,
+        "title": "Execution Over Planning!",
+        "virality_score": 9,
+        "reasoning": "This assertion that execution is more vital than planning strikes a chord with many entrepreneurs who struggle with implementation, making it inspirational."
+    }
+]
+
+DEBUG: Parsed clips_data type: <class 'list'>
+DEBUG: Parsed clips_data: [{'start_time': 0.03, 'end_time': 21.87, 'title': 'No Pessimists, No Success!', 'virality_score': 9, 'reasoning': "The bold statement that pessimists can't succeed captures attention immediately and resonates with anyone facing challenges, making it shareable."}, {'start_time': 45.37, 'end_time': 47.89, 'title': 'Sales: The Heart of Business!', 'virality_score': 8, 'reasoning': 'This clip emphasizes the importance of sales in a business context, appealing to entrepreneurs and those in sales roles, motivating them to prioritize revenue.'}, {'start_time': 167.14, 'end_time': 167.65, 'title': 'Strong Culture = Strong Business!', 'virality_score': 7, 'reasoning': 'The connection between a strong corporate culture and business success is a hot topic, making this clip relatable to many business-minded individuals.'}, {'start_time': 252.81, 'end_time': 254.58, 'title': 'Cultural Misalignment? Cut It Out!', 'virality_score': 8, 'reasoning': 'The advice to remove misaligned employees to improve culture is provocative and could lead to discussions about leadership and HR practices.'}, {'start_time': 3105.73, 'end_time': 3136.01, 'title': 'Execution Over Planning!', 'virality_score': 9, 'reasoning': 'This assertion that execution is more vital than planning strikes a chord with many entrepreneurs who struggle with implementation, making it inspirational.'}]
+Found 5 clips. Starting editing and SEO generation...
+----------------------------- Crew Completion ------------------------------+
+|                                                                             |
+|  Crew Execution Completed                                                   |
+|  Name: crew                                                                 |
+|  ID: Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_No_Pessimists_No_Success_SEO.txt...
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (0.03 - 21.87)
+7c6aca9d-59fa-4a70-a75b-ab1086f77994                                   |
+|  Tool Args:                                                                 |
+|  Final Output: ```json                                                      |
+|  [                                                                          |
+|      {                                                                      |
+|          "start_time": 0.03,                                                |
+|          "end_time": 21.87,                                                 |
+|          "title": "No Pessimists, No Success!",                             |
+|          "virality_score": 9,                                               |
+|          "reasoning": "The bold statement that pessimists can't succeed     |
+|  captures attention immediately and resonates with anyone facing            |
+|  challenges, making it shareable."                                          |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 45.37,                                               |
+|          "end_time": 47.89,                                                 |
+|          "title": "Sales: The Heart of Business!",                          |
+|          "virality_score": 8,                                               |
+|          "reasoning": "This clip emphasizes the importance of sales in a    |
+|  business context, appealing to entrepreneurs and those in sales roles,     |
+|  motivating them to prioritize revenue."                                    |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 167.14,                                              |
+|          "end_time": 167.65,                                                |
+|          "title": "Strong Culture = Strong Business!",                      |
+|          "virality_score": 7,                                               |
+|          "reasoning": "The connection between a strong corporate culture    |
+|  and business success is a hot topic, making this clip relatable to many    |
+|  business-minded individuals."                                              |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 252.81,                                              |
+|          "end_time": 254.58,                                                |
+|          "title": "Cultural Misalignment? Cut It Out!",                     |
+|          "virality_score": 8,                                               |
+|          "reasoning": "The advice to remove misaligned employees to         |
+|  improve culture is provocative and could lead to discussions about         |
+|  leadership and HR practices."                                              |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 3105.73,                                             |
+|          "end_time": 3136.01,                                               |
+|          "title": "Execution Over Planning!",                               |
+|          "virality_score": 9,                                               |
+|          "reasoning": "This assertion that execution is more vital than     |
+|  planning strikes a chord with many entrepreneurs who struggle with         |
+|  implementation, making it inspirational."                                  |
+|      }                                                                      |
+|  ]                                                                          |
+|  ```                                                                        |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
++------------------------------ Tracing Status -------------------------------+
+|                                                                             |
+|  Info: Tracing is disabled.                                                 |
+|                                                                             |
+|  To enable tracing, do any one of these:                                    |
+|  ò Set tracing=True in your Crew/Flow code                                  |
+|  ò Set CREWAI_TRACING_ENABLED=true in your project's .env file              |
+|  ò Run: crewai traces enable                                                |
+|                                                                             |
++-----------------------------------------------------------------------------+
++-----------------------------[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\U0001f916' in position 1: character maps to <undefined>
+[+-CrewAIEventsBus----------------------------] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_llm_call_started: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+Failed to process clip 1: 'VideoFileClip' object has no attribute 'subclip'
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_Sales_The_Heart_of_Business_SEO.txt...
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (45.37 - 47.89)
+[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\U0001f680' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+Failed to process clip 2: 'VideoFileClip' object has no attribute 'subclip'
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Strong_Culture__Strong_Business_SEO.txt...
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (167.14 - 167.65)
+[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+Failed to process clip 3: 'VideoFileClip' object has no attribute 'subclip'
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (252.81 - 254.58)
+Failed to process clip 4: 'VideoFileClip' object has no attribute 'subclip'
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (3105.73 - 3136.01)
+Failed to process clip 5: 'VideoFileClip' object has no attribute 'subclip'
+
+Video processing complete. Waiting for any remaining SEO tasks...
++-----------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_Sales_The_Heart_of_Business_SEO.txt
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Cultural_Misalignment_Cut_It_Out_SEO.txt...
+[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\u2705' in position 0: character maps to 
+<undefined>
++-----------------------------[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_No_Pessimists_No_Success_SEO.txt
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Execution_Over_Planning_SEO.txt...
+[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_llm_call_started: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_llm_call_completed: 'charmap'+----------------------------- codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Strong_Culture__Strong_Business_SEO.txt
+undefined>
++-----------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Execution_Over_Planning_SEO.txt
++-----------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Cultural_Misalignment_Cut_It_Out_SEO.txt
+All processing complete!

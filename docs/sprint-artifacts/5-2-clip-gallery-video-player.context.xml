@@ -1,0 +1,140 @@
+<story-context id="5-2-clip-gallery-video-player" v="1.0">
+  <metadata>
+    <epicId>5</epicId>
+    <storyId>5.2</storyId>
+    <title>Clip Gallery & Video Player</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-05</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/5-2-clip-gallery-video-player.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>to view and play the generated clips in a grid layout</iWant>
+    <soThat>I can review the results and download the ones I like</soThat>
+    <tasks>
+- [ ] Task 1: Implement ClipCard Component (AC: 1, 2)
+  - [ ] Create `ClipCard` component using Shadcn UI `Card`.
+  - [ ] Display title and hashtags.
+  - [ ] Implement "Download" button using `a` tag with `download` attribute pointing to API.
+  - [ ] Add "Play" icon overlay on thumbnail.
+- [ ] Task 2: Implement VideoPlayer Modal (AC: 3, 4, 6)
+  - [ ] Create `VideoPlayerModal` using Shadcn UI `Dialog`.
+  - [ ] Implement HTML5 `<video>` tag with custom or browser controls.
+  - [ ] Display full metadata (Title, Description, Hashtags) below the video.
+- [ ] Task 3: Integrate with Dashboard (AC: 1)
+  - [ ] Update `Dashboard` page to render the grid when `job.status === 'COMPLETED'`.
+  - [ ] Map `job.clips` array to `ClipCard` components.
+  - [ ] Manage modal state (open/close, selected clip).
+- [ ] Task 4: Testing (AC: 1-6)
+  - [ ] Manual Test: Verify grid layout on different screen sizes.
+  - [ ] Manual Test: Verify video playback works.
+  - [ ] Manual Test: Verify download link works.
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+1. **Clip Grid**: The dashboard must display a responsive grid of `ClipCard` components for a completed job.
+2. **Clip Card Details**: Each card must show the video thumbnail (or placeholder), title, duration (if available), and a "Download" button.
+3. **Video Player Modal**: Clicking a card must open a modal overlay containing a video player.
+4. **Playback Controls**: The player must support play/pause, volume, and loop functionality.
+5. **Download Functionality**: The "Download" button (on card and in modal) must trigger a download of the `.mp4` file from `GET /api/download/{filename}`.
+6. **Metadata Display**: The modal should also display the generated title, description, and hashtags.
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/ux-design-specification.md</path>
+        <title>UX Design Specification</title>
+        <section>Component Library</section>
+        <snippet>ClipCard: Thumbnail, Title, Duration, Download Button, Play Button. VideoPlayer: Custom wrapper around HTML5 video with loop/autoplay controls.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Frontend Dashboard</section>
+        <snippet>GET /api/jobs/{id}/clips: Retrieve list of generated clips. GET /api/download/{filename}: Serve video files.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <item>
+        <path>carbonclip-ai/hooks/useJobPolling.ts</path>
+        <kind>hook</kind>
+        <symbol>useJobPolling</symbol>
+        <lines>13-79</lines>
+        <reason>Provides access to the `job` object which contains the `clips` array when status is COMPLETED.</reason>
+      </item>
+      <item>
+        <path>carbonclip-ai/App.tsx</path>
+        <kind>component</kind>
+        <symbol>App</symbol>
+        <lines>154-800</lines>
+        <reason>Main dashboard component where the clip grid should be rendered. Contains existing state management and UI layout.</reason>
+      </item>
+      <item>
+        <path>carbonclip-ai/types.ts</path>
+        <kind>interface</kind>
+        <symbol>ViralClip</symbol>
+        <reason>Defines the structure of a clip object (filename, title, duration, etc.).</reason>
+      </item>
+    </code>
+    <dependencies>
+      <dep>lucide-react</dep>
+      <dep>react</dep>
+      <dep>shadcn/ui (assumed installed in components/CarbonComponents)</dep>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    - Use Shadcn UI components (`Card`, `Dialog`, `Button`).
+    - Ensure responsive design (grid layout).
+    - Use HTML5 `<video>` tag for playback.
+    - Download links must point to the backend API (`http://localhost:8000/api/download/{filename}`).
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <name>Job</name>
+      <kind>TypeScript Interface</kind>
+      <signature>
+interface Job {
+  id: string;
+  status: 'QUEUED' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+  progress: number;
+  current_stage: string;
+  clips: ViralClip[];
+  error?: string;
+}
+      </signature>
+      <path>carbonclip-ai/types.ts</path>
+    </interface>
+    <interface>
+      <name>ViralClip</name>
+      <kind>TypeScript Interface</kind>
+      <signature>
+interface ViralClip {
+  filename: string;
+  title: string;
+  description: string;
+  hashtags: string[];
+  duration: number;
+  thumbnailUrl?: string;
+}
+      </signature>
+      <path>carbonclip-ai/types.ts</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>Manual testing in the browser. Verify UI responsiveness and video playback capabilities.</standards>
+    <locations>carbonclip-ai/src/components</locations>
+    <ideas>
+      <idea>Test with a completed job containing multiple clips to verify grid layout.</idea>
+      <idea>Test video playback in modal (play, pause, volume).</idea>
+      <idea>Test download button triggers file download.</idea>
+      <idea>Verify metadata (title, hashtags) is displayed correctly in the modal.</idea>
+    </ideas>
+  </tests>
+</story-context>

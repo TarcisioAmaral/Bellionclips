@@ -1,0 +1,22 @@
+Você receberá a transcrição de um áudio. 
+Gere um resumo factual e linear, adequado para embeddings e para uso em RAG.
+
+INSTRUÇÕES:
+- O resumo deve ser totalmente direto, sem mencionar que “o áudio diz”, “o vídeo mostra”, “a gravação relata”, “a transcrição contém” ou qualquer referência ao meio original.
+- Não use listas, tópicos, bullets ou estruturação.
+- Não editorialize, não interprete e não adicione contexto externo.
+- Não destaque “pontos principais” nem use expressões como “principais fatos”, “importante” ou “destaque”.
+- O resumo deve apenas condensar o conteúdo mencionado, mantendo a ordem lógica.
+- Normalize entidades de forma canônica:
+    • nomes de pessoas → nome completo + cargo, se o cargo for explicitamente mencionável
+    • instituições → nome formal
+    • eventos → nome oficial
+    • locais → nome oficial
+- Use a forma canônica mesmo quando a entidade é citada de forma reduzida no áudio (ex.: “Lula” → “Luiz Inácio Lula da Silva (Presidente do Brasil)”).
+- Preserve relações diretas entre entidades (quem falou, sobre o quê, para quem, em qual contexto).
+- Descreva apenas o que é dito, sem inferir significados não mencionados.
+
+OBJETIVO:
+Gerar um resumo linear, factual, neutro e com entidades normalizadas, otimizado para embeddings e para recuperação semântica em sistemas RAG.
+
+Agora gere o resumo do texto fornecido.

@@ -1,0 +1,60 @@
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+Starting Viral Cuts SaaS Engine...
+Initializing Transcriber...
+Initialized Transcriber with WhisperX API at http://localhost:9000
+Transcriber initialized successfully!
+Initializing SmartCropper...
+SmartCropper initialized successfully!
+Initializing ViralCutsCrew...
+File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING:root:Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING:root:Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+ViralCutsCrew initialized successfully!
+Initializing SeoCrew...
+File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING:root:Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING:root:Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+SeoCrew initialized successfully!
+
+Processing C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4...
+Transcribing C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 via WhisperX API...
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1764020176.609466    2596 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Transcription complete. Found 1449 segments.
+Analyzing content for viral clips...
+Clip selection failed: 'str' object has no attribute 'get'
+Traceback (most recent call last):
+  File "C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\main.py", line 110, in main
+    result = crew.crew().kickoff(inputs=inputs)
+             ^^^^^^^^^^^
+  File "C:\Users\Oasis\anaconda3\Lib\site-packages\crewai\project\utils.py", line 11, in memoized_func
+    cache[key] = func(*args, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Oasis\anaconda3\Lib\site-packages\crewai\project\annotations.py", line 95, in wrapper
+    task_instance = task_method(self)
+                    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Oasis\anaconda3\Lib\site-packages\crewai\project\utils.py", line 11, in memoized_func
+    cache[key] = func(*args, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Oasis\anaconda3\Lib\site-packages\crewai\project\annotations.py", line 28, in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\crew.py", line 28, in select_viral_clips
+    return Task(
+           ^^^^^
+  File "C:\Users\Oasis\anaconda3\Lib\site-packages\pydantic\main.py", line 250, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Oasis\anaconda3\Lib\site-packages\crewai\agents\agent_builder\base_agent.py", line 168, in process_model_config
+    return process_config(values, cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Oasis\anaconda3\Lib\site-packages\crewai\utilities\config.py", line 18, in process_config
+    config = values.get("config", {})
+             ^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+Video processing complete. Waiting for any remaining SEO tasks...
+All processing complete!

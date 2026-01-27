@@ -1,0 +1,118 @@
+<story-context id="docs/sprint-artifacts/4-2-metadata-generation-title-desc.context.xml" v="1.0">
+  <metadata>
+    <epicId>4</epicId>
+    <storyId>2</storyId>
+    <title>Metadata Generation (Title/Desc)</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-05</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/4-2-metadata-generation-title-desc.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>each clip to have a viral title and description</iWant>
+    <soThat>I can post it immediately</soThat>
+    <tasks>
+- [ ] Task 1: Verify and Integrate CrewAI Metadata Output (AC: 1)
+  - [ ] Investigate `projeto_cortes` output to see if metadata is already generated.
+  - [ ] If yes, parse and extract it. If no, update `projeto_cortes` (or Orchestrator) to request/generate it.
+- [ ] Task 2: Update Job Data Model (AC: 3, 4)
+  - [ ] Update `Clip` model in `backend/models/schemas.py` to include `description` and `hashtags` fields.
+  - [ ] Ensure `Job` model reflects these changes.
+- [ ] Task 3: Implement Metadata Saving (AC: 2)
+  - [ ] Update `Orchestrator` or `CaptioningService` (or new `MetadataService`) to save `metadata.json` for each clip.
+  - [ ] Ensure `metadata.json` is linked to the specific video file.
+- [ ] Task 4: Testing (AC: 1-4)
+  - [ ] Verify `metadata.json` creation.
+  - [ ] Verify API returns full metadata.
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+1. **Metadata Generation**: The system must generate a viral Title, Description, and Hashtags for each video clip.
+2. **JSON Output**: A `metadata.json` file containing these details must be saved for each clip (e.g., in `videos_output/final` or alongside the clip).
+3. **Job Object Update**: The `Job` object in the Orchestrator must be updated to include the Title, Description, and Hashtags for each generated clip.
+4. **API Access**: The generated metadata must be accessible via the `GET /api/jobs/{id}` endpoint.
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      - path: docs/prd.md
+        title: Product Requirements Document
+        section: Functional Requirements
+        snippet: FR16: Metadata - The system generates an optimized Title, Description, and Hashtags for each cut.
+
+      - path: docs/architecture.md
+        title: Architecture
+        section: Data Architecture
+        snippet: Job Model includes 'clips' list. Each clip needs title, description, hashtags.
+
+      - path: docs/epics.md
+        title: Epic Breakdown
+        section: Story 4.2
+        snippet: Goal: Generate viral title and description so user can post immediately.
+    </docs>
+    <code>
+      - path: backend/models/schemas.py
+        kind: model
+        symbol: Clip
+        lines: 75-78
+        reason: Needs to be updated to include description and hashtags fields.
+
+      - path: backend/orchestrator.py
+        kind: service
+        symbol: JobOrchestrator.process_job
+        lines: 64-212
+        reason: Core pipeline logic where metadata generation needs to be injected (likely after cutting or during analysis).
+
+      - path: backend/services/analysis.py
+        kind: service
+        symbol: AnalysisService
+        lines: 20-102
+        reason: Currently runs ViralCutsCrew. Needs to be extended or complemented to run SeoCrew.
+
+      - path: projeto_cortes/src/viral_cuts/crew.py
+        kind: crew
+        symbol: SeoCrew
+        lines: 49-83
+        reason: Existing CrewAI definition for generating SEO copy. Needs to be integrated.
+
+      - path: projeto_cortes/src/viral_cuts/config/tasks_seo.yaml
+        kind: config
+        symbol: generate_seo_copy
+        lines: 1-45
+        reason: Task definition for SEO generation. Output format is currently text, might need parsing or adjustment to JSON.
+    </code>
+    <dependencies>
+      - python: crewai
+      - python: pydantic
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    - Reuse `SeoCrew` from `projeto_cortes` rather than creating a new agent from scratch.
+    - Output must be structured (JSON) for the API, even if the agent returns text (parse it).
+    - `metadata.json` must be saved alongside the final video file.
+  </constraints>
+  <interfaces>
+    - name: SeoCrew.crew().kickoff
+      kind: method
+      signature: def kickoff(self, inputs: Dict[str, Any]) -> str
+      path: projeto_cortes/src/viral_cuts/crew.py
+  </interfaces>
+  <tests>
+    <standards>
+      - Integration tests in `backend/tests/`
+      - Mocking of CrewAI responses to avoid cost/latency during tests.
+    </standards>
+    <locations>
+      - backend/tests/
+    </locations>
+    <ideas>
+      - Test parsing of `SeoCrew` output (mocked text -> structured JSON).
+      - Test `Job` object update after metadata generation.
+      - Test `metadata.json` file creation.
+    </ideas>
+  </tests>
+</story-context>

@@ -1,0 +1,140 @@
+<story-context id=".bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>1</epicId>
+    <storyId>2</storyId>
+    <title>FastAPI Orchestrator Skeleton</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-04</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/1-2-fastapi-orchestrator-skeleton.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>Developer</asA>
+    <iWant>to create the basic FastAPI application with a Job Manager</iWant>
+    <soThat>we can track the state of video processing tasks</soThat>
+    <tasks>
+- [ ] **Task 1: Define Data Models (AC: 1)**
+    - [ ] Create `backend/models.py`.
+    - [ ] Define `JobStatus` enum (QUEUED, PROCESSING, COMPLETED, FAILED).
+    - [ ] Define `Job` Pydantic model.
+- [ ] **Task 2: Implement Job Manager (AC: 3)**
+    - [ ] Create `backend/orchestrator.py`.
+    - [ ] Implement `JobManager` class.
+    - [ ] Implement `create_job` method.
+    - [ ] Implement `get_job` method.
+- [ ] **Task 3: Create API Endpoints (AC: 2, 5, 6)**
+    - [ ] Update `backend/main.py`.
+    - [ ] Initialize `FastAPI` app.
+    - [ ] Initialize `JobManager` instance.
+    - [ ] Add `POST /api/jobs` route.
+    - [ ] Add `GET /api/jobs/{id}` route.
+    - [ ] Configure CORS for frontend access.
+- [ ] **Task 4: Verify Server (AC: 4)**
+    - [ ] Run server using `uvicorn`.
+    - [ ] Verify startup on port 8000 (or 8002).
+    - [ ] Test endpoints using curl or Postman.
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+1.  **Job Model:** Implement `Job` model as defined in `architecture.md` (Pydantic).
+2.  **Entry Point:** Implement `main.py` entry point.
+3.  **Job Manager:** Implement `orchestrator.py` with `JobManager` class (in-memory storage).
+4.  **Server Startup:** Start server on port 8000 (or 8002 if 8000 taken).
+5.  **Create Job Endpoint:** Endpoint `POST /api/jobs` creates a job and returns ID + status.
+6.  **Get Job Endpoint:** Endpoint `GET /api/jobs/{id}` returns job details.
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Data Architecture</section>
+        <snippet>
+Job Model (In-Memory/JSON):
+{
+  "id": "uuid-string",
+  "youtube_url": "https://...",
+  "status": "PROCESSING", // QUEUED, PROCESSING, COMPLETED, FAILED
+  "progress": 45, // 0-100
+  "current_stage": "transcribing", // downloading, transcribing, cutting, captioning
+  "clips": [],
+  "created_at": "timestamp"
+}
+        </snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>API Contracts</section>
+        <snippet>
+POST /api/jobs: { "url": "https://youtube.com/..." } -> { "job_id": "123", "status": "QUEUED" }
+GET /api/jobs/{id}: Returns full Job Model.
+        </snippet>
+      </doc>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>Epics</title>
+        <section>Story 1.2: FastAPI Orchestrator Skeleton</section>
+        <snippet>
+Goal: Establish the technical foundation (Modular Monolith) and the central Orchestrator service to manage job states.
+        </snippet>
+      </doc>
+    </docs>
+    <code>
+      <item>
+        <path>backend/main.py</path>
+        <kind>file</kind>
+        <symbol>app</symbol>
+        <reason>Existing FastAPI entry point to be updated with new routes and JobManager initialization.</reason>
+      </item>
+      <item>
+        <path>backend/requirements.txt</path>
+        <kind>file</kind>
+        <reason>Defines dependencies including fastapi, uvicorn, pydantic.</reason>
+      </item>
+    </code>
+    <dependencies>
+      <dep>fastapi==0.115.6</dep>
+      <dep>uvicorn[standard]==0.34.0</dep>
+      <dep>pydantic==2.11.9</dep>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint>Orchestration Pattern: Centralized Controller. OrchestratorService manages state.</constraint>
+    <constraint>State Management: In-Memory + File System (MVP).</constraint>
+    <constraint>Error Handling: Global exception handler in FastAPI.</constraint>
+    <constraint>Naming Conventions: snake_case for Python, kebab-case for URLs.</constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <name>POST /api/jobs</name>
+      <kind>REST Endpoint</kind>
+      <signature>POST /api/jobs { url: string }</signature>
+    </interface>
+    <interface>
+      <name>GET /api/jobs/{id}</name>
+      <kind>REST Endpoint</kind>
+      <signature>GET /api/jobs/{id}</signature>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>
+      Manual verification using curl or Postman is sufficient for this stage. Automated tests for the API should be added in future stories.
+    </standards>
+    <locations>
+      backend/tests/ (future)
+    </locations>
+    <ideas>
+      1. Test creating a job with a valid URL.
+      2. Test creating a job with an invalid URL (validation).
+      3. Test retrieving a job by ID.
+      4. Test retrieving a non-existent job (404).
+    </ideas>
+  </tests>
+</story-context>

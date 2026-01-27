@@ -1,0 +1,153 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.11, pytest-9.0.1, pluggy-1.6.0 -- C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\backend\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\backend
+plugins: anyio-4.12.0, asyncio-1.3.0
+asyncio: mode=strict, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items
+
+tests/test_cutting_integration.py::test_cutting_service_success FAILED
+tests/test_cutting_integration.py::test_cutting_service_invalid_range PASSED
+tests/test_cutting_integration.py::test_orchestrator_integration DEBUG: Job failed with error: 'VideoFileClip' object has no attribute 'resize'
+FAILED
+
+================================== FAILURES ===================================
+________________________ test_cutting_service_success _________________________
+
+cutting_service = <services.cutting.CuttingService object at 0x00000274F1F4A8F0>
+dummy_video = 'C:\\Users\\Oasis\\AppData\\Local\\Temp\\pytest-of-Oasis\\pytest-7\\test_cutting_service_success0\\test_video.mp4'
+
+    def test_cutting_service_success(cutting_service, dummy_video):
+        ranges = [
+            {"start_time": 1, "end_time": 2},
+            {"start_time": 3, "end_time": 4}
+        ]
+        job_id = "test_job_123"
+    
+>       clips = cutting_service.cut_video(dummy_video, ranges, job_id)
+
+tests\test_cutting_integration.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <services.cutting.CuttingService object at 0x00000274F1F4A8F0>
+video_path = 'C:\\Users\\Oasis\\AppData\\Local\\Temp\\pytest-of-Oasis\\pytest-7\\test_cutting_service_success0\\test_video.mp4'
+ranges = [{'end_time': 2, 'start_time': 1}, {'end_time': 4, 'start_time': 3}]
+job_id = 'test_job_123'
+
+    def cut_video(self, video_path: str, ranges: List[Dict[str, Any]], job_id: str) -> List[str]:
+        """
+        Cut the video into segments based on the provided ranges.
+    
+        Args:
+            video_path: Path to the source video file.
+            ranges: List of dictionaries with 'start_time' and 'end_time'.
+            job_id: The ID of the job (for naming).
+    
+        Returns:
+            List of paths to the created clip files.
+        """
+        logger.info(f"Starting video cutting for job {job_id} with {len(ranges)} segments.")
+        created_files = []
+    
+        try:
+            # Load the video clip
+            # Using context manager to ensure file is closed
+            with VideoFileClip(video_path) as video:
+                for i, segment in enumerate(ranges):
+                    start = segment.get('start_time')
+                    end = segment.get('end_time')
+    
+                    if start is None or end is None:
+                        logger.warning(f"Skipping segment {i} due to missing start/end time: {segment}")
+                        continue
+    
+                    logger.info(f"Processing segment {i}: {start} - {end}")
+    
+                    # 1. Extract subclip
+                    # Using subclip() as verified in environment (MoviePy 1.0.3)
+                    clip = video.subclip(start, end)
+    
+                    # 2. Crop to 9:16 (Center Crop)
+                    w, h = clip.size
+                    target_ratio = 9 / 16
+                    current_ratio = w / h
+    
+                    if current_ratio > target_ratio:
+                        # Too wide, crop width
+                        new_w = h * target_ratio
+                        new_h = h
+                        x1 = (w - new_w) / 2
+                        y1 = 0
+                    else:
+                        # Too tall, crop height
+                        new_w = w
+                        new_h = w / target_ratio
+                        x1 = 0
+                        y1 = (h - new_h) / 2
+    
+                    # Apply crop
+                    # Using crop() from fx
+                    clip = crop(clip, x1=x1, y1=y1, width=new_w, height=new_h)
+    
+                    # 3. Resize to 1080x1920 (or at least height=1920 if we want high res)
+                    # Using resize() as verified in environment
+>                   clip = clip.resize(height=1920)
+E                   AttributeError: 'VideoFileClip' object has no attribute 'resize'. Did you mean: 'size'?
+
+services\cutting.py:75: AttributeError
+------------------------------ Captured log call ------------------------------
+ERROR    services.cutting:cutting.py:93 Error during video cutting for job test_job_123: 'VideoFileClip' object has no attribute 'resize'
+________________________ test_orchestrator_integration ________________________
+
+dummy_video = 'C:\\Users\\Oasis\\AppData\\Local\\Temp\\pytest-of-Oasis\\pytest-7\\test_orchestrator_integration0\\test_video.mp4'
+
+    @pytest.mark.asyncio
+    async def test_orchestrator_integration(dummy_video):
+        # Mock dependencies
+        job_manager = JobManager()
+        orchestrator = JobOrchestrator(job_manager)
+    
+        # Mock downloader to return dummy video
+        orchestrator.downloader.download_video = lambda url: dummy_video
+    
+        # Mock transcription to return a dummy transcript file
+        transcript_path = Path("dummy_transcript.json")
+        with open(transcript_path, "w") as f:
+            f.write('[{"start": 1.0, "end": 2.0, "text": "Hello world"}]')
+        orchestrator.transcription_service.transcribe_video = lambda path, job_id: str(transcript_path)
+    
+        # Mock analysis to return a valid range
+        orchestrator.analysis_service.analyze_transcript = lambda text, job_id: [{"start_time": 1.0, "end_time": 2.0}]
+    
+        # Create job
+        job = job_manager.create_job("http://youtube.com/watch?v=123")
+    
+        # Run process
+        await orchestrator.process_job(job.id)
+    
+        # Check final status
+        updated_job = job_manager.get_job(job.id)
+        if updated_job.status == JobStatus.FAILED:
+            print(f"DEBUG: Job failed with error: {updated_job.error}")
+>       assert updated_job.status == JobStatus.CUT_READY
+E       AssertionError: assert <JobStatus.FAILED: 'FAILED'> == <JobStatus.CUT_READY: 'CUT_READY'>
+E         
+E         - CUT_READY
+E         + FAILED
+
+tests\test_cutting_integration.py:101: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  services.transcription:transcription.py:39 Transcriber not initialized due to import error.
+WARNING  root:crew_base.py:404 File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING  root:crew_base.py:364 Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+WARNING  root:crew_base.py:404 File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING  root:crew_base.py:364 Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+ERROR    services.cutting:cutting.py:93 Error during video cutting for job 41bbe40e-e24f-4425-9bdc-aa6d702346d5: 'VideoFileClip' object has no attribute 'resize'
+ERROR    orchestrator:orchestrator.py:157 Job 41bbe40e-e24f-4425-9bdc-aa6d702346d5 failed: 'VideoFileClip' object has no attribute 'resize'
+=========================== short test summary info ===========================
+FAILED tests/test_cutting_integration.py::test_cutting_service_success - AttributeError: 'VideoFileClip' object has no attribute 'resize'. Did you mean: 'size'?
+FAILED tests/test_cutting_integration.py::test_orchestrator_integration - AssertionError: assert <JobStatus.FAILED: 'FAILED'> == <JobStatus.CUT_READY: 'CUT_READY'>
+  
+  - CUT_READY
+  + FAILED
+========================= 2 failed, 1 passed in 2.02s =========================

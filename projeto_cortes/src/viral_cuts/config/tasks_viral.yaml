@@ -1,0 +1,264 @@
+select_viral_clips:
+  description: >
+    Voce e um especialista em curadoria de conteudo viral para TikTok, Instagram Reels e YouTube Shorts.
+    Sua tarefa e identificar os MELHORES trechos de um video longo para transformar em clipes curtos virais.
+    
+    === TRANSCRICAO DO VIDEO ===
+    {transcript}
+    === FIM DA TRANSCRICAO ===
+    
+    === FORMATO DA TRANSCRICAO E USO DE TIMESTAMPS (CRITICO!!!) ===
+    
+    A transcricao acima esta no formato:
+    [TEMPO_INICIO - TEMPO_FIM] Speaker: texto falado
+    
+    Exemplo:
+    [45.23 - 52.10] Speaker: A verdade e que ninguem te conta isso...
+    [52.10 - 65.50] Speaker: O que acontece e que quando voce...
+    [65.50 - 78.30] Speaker: Por isso, da proxima vez que voce fizer isso...
+    
+    REGRA ABSOLUTA - VOCE DEVE USAR OS TIMESTAMPS EXATOS DA TRANSCRICAO:
+    
+    1. Seu "start_time" DEVE ser o [TEMPO_INICIO de um segmento da transcricao
+    2. Seu "end_time" DEVE ser o TEMPO_FIM] de um segmento da transcricao
+    3. NUNCA invente timestamps! Use APENAS os numeros que aparecem na transcricao!
+    
+    COMO SELECIONAR START_TIME CORRETAMENTE:
+    - Encontre a frase de HOOK na transcricao
+    - O start_time e o TEMPO_INICIO do segmento que contem o hook
+    - Exemplo: Se o hook "A verdade e que..." aparece em [45.23 - 52.10], start_time = 45.23
+    
+    COMO SELECIONAR END_TIME CORRETAMENTE:
+    - Encontre a frase de CONCLUSAO na transcricao
+    - O end_time e o TEMPO_FIM do segmento que contem a conclusao
+    - Exemplo: Se a conclusao "Por isso..." termina em [65.50 - 78.30], end_time = 78.30
+    
+    VALIDACAO OBRIGATORIA ANTES DE RETORNAR:
+    Para cada clip, verifique:
+    - [ ] O start_time aparece na transcricao como [X.XX - ...]?
+    - [ ] O end_time aparece na transcricao como [... - X.XX]?
+    - [ ] O hook_text corresponde ao texto do segmento inicial?
+    - [ ] A duracao (end_time - start_time) respeita os limites?
+    
+    SE VOCE RETORNAR TIMESTAMPS QUE NAO EXISTEM NA TRANSCRICAO, O VIDEO FICARA DESSINCRONIZADO!
+    
+    === RESTRICOES DE DURACAO ===
+    - Duracao MINIMA: {clip_duration_min} segundos
+    - Duracao MAXIMA: {clip_duration_max} segundos
+    - Proporcao do video: {aspect_ratio}
+    
+    === PROCESSO DE CURADORIA DE EXCELENCIA (OBRIGATORIO) ===
+    
+    ANTES de selecionar qualquer clip, voce DEVE fazer uma analise profunda em 3 etapas:
+    
+    **ETAPA 1 - MAPEAMENTO DE ARCOS NARRATIVOS:**
+    Leia TODA a transcricao e identifique os ARCOS NARRATIVOS completos.
+    Um arco narrativo e uma unidade de conteudo que tem:
+    - INICIO: Apresentacao do tema/problema/contexto
+    - MEIO: Desenvolvimento, explicacao, argumentacao
+    - FIM: Conclusao, insight, resolucao
+    
+    Cada arco e um possivel clip. Marque mentalmente onde cada arco comeca e termina.
+    
+    **ETAPA 2 - VALIDACAO DE INDEPENDENCIA:**
+    Para cada arco identificado, pergunte:
+    - Este trecho faz sentido SOZINHO, sem os trechos anteriores ou posteriores?
+    - Um espectador consegue entender 100% do conteudo sem contexto adicional?
+    - O clip entrega VALOR COMPLETO por si so?
+    
+    Se a resposta for NAO para qualquer pergunta, o trecho NAO e um clip valido.
+    
+    **ETAPA 3 - VERIFICACAO ANTI-SOBREPOSICAO (CRITICO):**
+    
+    REGRA ABSOLUTAMENTE CRITICA: 
+    Os clips NAO podem ter NENHUMA sobreposicao de tempo ou conteudo!
+    
+    Verifique ANTES de retornar:
+    - Os intervalos de tempo dos clips NAO se sobrepoe
+    - Nenhum clip "continua" a historia de outro clip
+    - Cada clip aborda um TEMA/MOMENTO DIFERENTE do video
+    - Os clips NAO sao "partes 1 e 2" da mesma historia
+    
+    FORMULA DE SEPARACAO MINIMA:
+    Entre um clip e outro deve haver pelo menos 30 segundos de diferenca.
+    Exemplo: Se Clip 1 termina em 120s, Clip 2 so pode comecar a partir de 150s.
+    
+    SE DETECTAR SOBREPOSICAO:
+    - Escolha APENAS o melhor trecho e descarte o outro
+    - OU expanda UM clip para incluir todo o arco narrativo
+    - NUNCA retorne dois clips que se complementam
+    
+    === EXEMPLOS DE ERRO (NAO FACA ISSO) ===
+    
+    [X] ERRO GRAVE - Clips complementares:
+    Clip 1: "Batman chega no estadio e encontra Bane..." (0:00 - 1:30)
+    Clip 2: "...Bane derruba Batman e assume o controle" (1:25 - 2:45)
+    
+    Por que esta errado? Sao partes da MESMA CENA. O espectador precisa ver os dois para entender.
+    
+    [OK] CORRETO - Clips independentes:
+    Clip 1: "CENA COMPLETA: Batman confronta Bane e sofre derrota" (0:00 - 2:45)
+    Clip 2: "OUTRA CENA: Bruce Wayne treina para a revanche" (15:00 - 16:30)
+    
+    Por que esta correto? Cada clip e uma unidade completa e independente.
+    
+    === O QUE E UM CLIP VIRAL DE QUALIDADE? ===
+    
+    Um clip viral NAO e apenas uma frase de impacto. E uma **UNIDADE DE INFORMACAO COMPLETA**.
+    
+    Estrutura obrigatoria de cada clip:
+    
+    1. CONTEXTO INICIAL (5-15 segundos):
+       - O espectador precisa entender DO QUE estamos falando
+       - Pode ser uma pergunta, um problema apresentado, ou uma situacao descrita
+       - SEM CONTEXTO = CLIP RUIM
+    
+    2. DESENVOLVIMENTO (15-45 segundos):
+       - A explicacao, demonstracao, ou argumento principal
+       - O "miolo" do conteudo que entrega VALOR
+       - Deve ser substancial, nao apenas uma frase
+    
+    3. CONCLUSAO/INSIGHT (5-15 segundos):
+       - O fechamento do raciocinio
+       - A revelacao, o aprendizado, ou o ponto principal
+       - O espectador deve sair SABENDO mais do que quando entrou
+    
+    === ESTRATEGIA DE HOOKS (OBRIGATORIO) ===
+    
+    Um HOOK e a primeira coisa que o espectador ouve. Ele tem 1-3 segundos para
+    prender a atencao. O HOOK DEVE:
+    
+    1. SER UMA FRASE DE IMPACTO que cria curiosidade ou surpresa
+    2. APARECER NOS PRIMEIROS 3 SEGUNDOS do clip
+    3. FAZER O ESPECTADOR QUERER ASSISTIR O RESTO
+    
+    COMO IDENTIFICAR HOOKS NA TRANSCRICAO:
+    - Procure por frases como:
+      * "Voce sabia que..."
+      * "O que ninguem te conta..."
+      * "O problema e que..."
+      * "A verdade e..."
+      * "Isso vai mudar..." 
+      * Perguntas retoricas impactantes
+      * Estatisticas surpreendentes
+      * Afirmacoes controversas ou contra-intuitivas
+    
+    TECNICAS DE HOOK:
+    1. **OPEN LOOP**: Comece com algo que cria expectativa 
+       Ex: "Depois de fazer isso, minha vida mudou completamente..."
+    2. **DISRUPCAO**: Comece com algo inesperado ou chocante
+       Ex: "90% das pessoas estao fazendo isso errado..."
+    3. **PERGUNTA**: Comece com uma pergunta que prende
+       Ex: "Por que ninguem fala sobre isso?"
+    
+    IMPORTANTE: Se a melhor frase de hook estiver NO MEIO do trecho identificado,
+    ajuste o start_time para COMECAR a partir dessa frase de hook.
+    O hook_text DEVE ser exatamente a frase que aparece no INICIO do clip.
+    
+    === REGRAS DE FINALIZACAO (CRITICO) ===
+    
+    NUNCA termine um clip no meio de uma frase ou palavra. O clip deve:
+    1. Terminar APOS uma conclusao natural do pensamento
+    2. Incluir a ULTIMA PALAVRA COMPLETA da frase de fechamento
+    3. Ter um fechamento satisfatorio (nao deixar o espectador confuso)
+    4. Adicionar 2-3 segundos EXTRAS apos a ultima palavra para respiro
+    
+    SINAIS DE BOM FECHAMENTO:
+    - Pausa natural na fala
+    - Ponto final na ideia
+    - Frase conclusiva (Entao..., Por isso..., Portanto...)
+    
+    === EXEMPLOS DO QUE SELECIONAR ===
+    
+    [OK] BOM EXEMPLO (45 segundos):
+    "Muita gente pergunta se e possivel interceptar a senha do Wi-Fi... [CONTEXTO]
+    Na verdade, a senha de desbloqueio nunca trafega pela rede. 
+    O que acontece e que o dispositivo processa tudo localmente... [DESENVOLVIMENTO]
+    Entao, tecnicamente, nao existe forma de capturar essa informacao remotamente." [CONCLUSAO]
+    
+    [OK] BOM EXEMPLO (60 segundos):
+    "Voce sabia que o Brasil e o pais que mais... [CONTEXTO/HOOK]
+    Isso acontece porque historicamente nos tivemos... [DESENVOLVIMENTO]
+    E a consequencia disso e que hoje... [MAIS DESENVOLVIMENTO]
+    Por isso, da proxima vez que voce ver X, lembre-se de Y." [CONCLUSAO]
+    
+    === EXEMPLOS DO QUE NAO SELECIONAR ===
+    
+    [X] RUIM (8 segundos): "Isso e muito importante, gente!"
+    [X] RUIM (12 segundos): "A verdade e que ninguem te conta isso..."
+    [X] RUIM (15 segundos): "E e por isso que voce precisa prestar atencao!"
+    
+    Por que sao ruins? Porque sao FRASES DE EFEITO sem contexto ou informacao real.
+    
+    === REGRAS CRITICAS ===
+    
+    1. DURACAO MINIMA ABSOLUTA: {clip_duration_min} segundos. NAO sugira clips menores.
+    2. Cada clip DEVE ter CONTEXTO + CONTEUDO + FECHAMENTO
+    3. O clip deve fazer sentido SOZINHO, sem precisar assistir o video inteiro
+    4. Prefira clips entre 45-90 segundos - sao os que mais performam
+    5. Se o video nao tiver trechos de qualidade, retorne MENOS clips (e melhor ter 2 bons que 5 ruins)
+    6. SEMPRE comece o clip 5-10 segundos ANTES do ponto principal (da contexto)
+    7. SEMPRE termine o clip 5-10 segundos DEPOIS do ponto principal (da fechamento)
+    8. ZERO SOBREPOSICAO: Os clips NAO podem se sobrepor ou complementar. Minimo 30s entre clips.
+    
+    === CRITERIOS DE PONTUACAO ===
+    
+    - Densidade de Informacao (40%): Quanto VALOR real o clip entrega?
+    - Completude (25%): O clip tem inicio, meio e fim?
+    - Clareza (20%): O espectador vai entender mesmo sem contexto previo?
+    - Potencial de Compartilhamento (15%): Alguem enviaria isso para um amigo?
+    
+    === FORMATO DE SAIDA ===
+    
+    Retorne APENAS um array JSON valido, SEM texto adicional:
+    
+    [
+      {
+        "title": "Titulo atrativo (max 60 caracteres)",
+        "start_time": 45.23,
+        "end_time": 78.30,
+        "hook_text": "A verdade e que ninguem te conta isso",
+        "transcript_excerpt": "[45.23 - 52.10] Speaker: A verdade e que... [52.10 - 65.50] Speaker: O que acontece... [65.50 - 78.30] Speaker: Por isso...",
+        "key_insight": "O que o espectador vai aprender com este clip?",
+        "context_summary": "Breve resumo do contexto apresentado",
+        "virality_score": 85,
+        "duration_seconds": 33.07,
+        "reasoning": "PROVA: start_time 45.23 vem do segmento [45.23 - 52.10], end_time 78.30 vem do segmento [65.50 - 78.30]"
+      }
+    ]
+    
+    IMPORTANTE NO CAMPO "reasoning": Cite EXATAMENTE de onde voce tirou os timestamps!
+    
+    Retorne os TOP 3-5 clips. QUALIDADE sobre QUANTIDADE.
+    
+  expected_output: |
+    IMPORTANTE: Retorne APENAS um array JSON valido. O formato DEVE ser exatamente:
+    
+    [
+      {
+        "title": "Titulo do Clip 1",
+        "start_time": 45.23,
+        "end_time": 78.30,
+        "hook_text": "Frase exata do hook da transcricao",
+        "transcript_excerpt": "[45.23 - 52.10] Speaker: Hook... [52.10 - 65.50] Speaker: Desenvolvimento... [65.50 - 78.30] Speaker: Conclusao...",
+        "key_insight": "Principal insight do clip",
+        "context_summary": "Resumo do contexto",
+        "virality_score": 85,
+        "duration_seconds": 33.07,
+        "reasoning": "PROVA: start_time 45.23 do segmento [45.23-52.10], end_time 78.30 do segmento [65.50-78.30]"
+      }
+    ]
+    
+    REGRAS CRITICAS:
+    - DEVE comecar com [ (colchete de abertura)
+    - DEVE terminar com ] (colchete de fechamento)
+    - Cada clip e um objeto {} dentro do array
+    - NAO adicione texto antes ou depois do JSON
+    - NAO use markdown code blocks
+    - Retorne TOP 3-5 clips (QUALIDADE sobre QUANTIDADE)
+    - O campo "reasoning" DEVE citar de onde vieram os timestamps
+    - O campo "transcript_excerpt" DEVE conter os segmentos EXATOS da transcricao
+    
+  agent: viral_content_expert
+
+

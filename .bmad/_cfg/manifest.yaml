@@ -1,0 +1,10 @@
+installation:
+  version: 6.0.0-alpha.12
+  installDate: '2025-11-28T19:25:04.969Z'
+  lastUpdated: '2025-11-28T19:25:04.969Z'
+modules:
+  - core
+  - bmb
+  - bmm
+ides:
+  - antigravity

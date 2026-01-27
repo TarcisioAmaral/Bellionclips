@@ -1,0 +1,22 @@
+[project]
+name = "viral_cuts"
+version = "0.1.0"
+description = "SaaS for creating viral clips from long videos using AI"
+authors = [
+    {name = "Your Name", email = "you@example.com"},
+]
+dependencies = [
+    "crewai",
+    "moviepy",
+    "opencv-python",
+    "mediapipe",
+    "python-dotenv",
+    "torch",
+    "torchaudio",
+    # whisperx is often installed directly from git or has specific cuda requirements
+    # "git+https://github.com/m-bain/whisperx.git" 
+]
+requires-python = ">=3.10"
+
+[tool.crewai]
+name = "viral_cuts_crew"

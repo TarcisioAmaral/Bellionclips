@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<story-context id="6-3-stripe-payment-integration" v="1.0">
+  <metadata>
+    <epicId>6</epicId>
+    <storyId>3</storyId>
+    <title>Stripe Payment Integration</title>
+    <status>drafted</status>
+    <generatedAt>2025-12-19</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/6-3-stripe-payment-integration.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>to upgrade to a paid plan</iWant>
+    <soThat>I can process more videos and access premium features</soThat>
+    <tasks>
+      <task id="1" name="Stripe Account Setup" acs="1,2">
+        <subtask>Create Stripe account (or use existing test mode)</subtask>
+        <subtask>Configure products: FREE (60 min), STARTER ($15/150 min), PRO ($29/300 min)</subtask>
+        <subtask>Add STRIPE_SECRET_KEY and STRIPE_PUBLISHABLE_KEY to .env</subtask>
+        <subtask>Add STRIPE_WEBHOOK_SECRET to .env</subtask>
+        <subtask>Document setup in .env.example</subtask>
+      </task>
+      <task id="2" name="Backend Stripe Dependencies" acs="2,5">
+        <subtask>Add stripe package to requirements.txt</subtask>
+        <subtask>Install dependencies in venv</subtask>
+        <subtask>Create backend/payments/__init__.py package</subtask>
+      </task>
+      <task id="3" name="Checkout Session Endpoint" acs="2">
+        <subtask>Create backend/payments/stripe_service.py with Stripe config</subtask>
+        <subtask>Implement POST /api/checkout/session to create Stripe Checkout session</subtask>
+        <subtask>Include user_id in session metadata for webhook processing</subtask>
+        <subtask>Configure success/cancel URLs to redirect back to dashboard</subtask>
+        <subtask>Handle errors (invalid plan, unauthenticated user)</subtask>
+      </task>
+      <task id="4" name="Stripe Webhook Handler" acs="3,4,5,6,7">
+        <subtask>Implement POST /api/webhooks/stripe endpoint</subtask>
+        <subtask>Verify webhook signature with STRIPE_WEBHOOK_SECRET</subtask>
+        <subtask>Handle checkout.session.completed event</subtask>
+        <subtask>Extract user_id from session metadata</subtask>
+        <subtask>Update user's plan_type and stripe_customer_id</subtask>
+        <subtask>Add credits based on plan (STARTER: 150, PRO: 300)</subtask>
+        <subtask>Record transaction in credit_transactions table</subtask>
+      </task>
+      <task id="5" name="Payment Repository" acs="6,7">
+        <subtask>Create backend/repositories/payment_repository.py</subtask>
+        <subtask>Implement create_credit_transaction(user_id, amount, type, description)</subtask>
+        <subtask>Implement update_user_plan(user_id, plan_type, stripe_customer_id)</subtask>
+        <subtask>Implement get_user_transactions(user_id) for history</subtask>
+      </task>
+      <task id="6" name="Frontend Payment UI" acs="1,2,3">
+        <subtask>Create PricingCard.tsx component for plan display</subtask>
+        <subtask>Create UpgradeButton.tsx component with Upgrade CTA</subtask>
+        <subtask>Handle redirect to Stripe Checkout via /api/checkout/session</subtask>
+        <subtask>Display success toast after returning from successful payment</subtask>
+        <subtask>Refresh user context to show updated plan/credits</subtask>
+      </task>
+      <task id="7" name="Integration Testing" acs="1-7">
+        <subtask>Create tests/test_stripe_service.py with mocked Stripe API</subtask>
+        <subtask>Create tests/test_webhook.py for webhook signature verification</subtask>
+        <subtask>Create tests/test_payment_repository.py for transaction CRUD</subtask>
+        <subtask>Test checkout session creation with different plans</subtask>
+        <subtask>Test full webhook flow with mocked Stripe payload</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <ac id="1">Upgrade to PRO button is displayed for authenticated free/starter users</ac>
+    <ac id="2">Clicking the button redirects to Stripe Checkout</ac>
+    <ac id="3">After successful payment, user's plan is updated to PRO</ac>
+    <ac id="4">Credits are automatically added to the user's account after payment</ac>
+    <ac id="5">Stripe webhook checkout.session.completed is processed correctly</ac>
+    <ac id="6">stripe_customer_id and plan_type are stored in the users table</ac>
+    <ac id="7">Payment history is recorded in credit_transactions table</ac>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>BellionClips Epic Breakdown</title>
+        <section>Story 6.3: Stripe Payment Integration</section>
+        <snippet>Configure products: FREE (60 min), STARTER ($15/150 min), PRO ($29/300 min). Implement /api/checkout/session endpoint. Configure Stripe webhooks for checkout.session.completed.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Security Architecture</section>
+        <snippet>Modular Monolith with FastAPI Orchestrator. Repository pattern for database access. CORS configured for frontend origin.</snippet>
+      </doc>
+      <doc>
+        <path>docs/sprint-artifacts/6-2-google-oauth-authentication.md</path>
+        <title>Story 6.2: Google OAuth Authentication</title>
+        <section>Dev Agent Record - Completion Notes</section>
+        <snippet>Auth dependencies created: get_current_user, get_optional_user. User repository patterns established. httpOnly cookies with SameSite=lax. Follow test patterns from test_oauth.py.</snippet>
+      </doc>
+    </docs>
+
+    <code>
+      <!-- Database Models -->
+      <artifact>
+        <path>backend/models/db_models.py</path>
+        <kind>model</kind>
+        <symbol>User</symbol>
+        <lines>21-53</lines>
+        <reason>User model with plan_type, stripe_customer_id, credits_balance fields for payment integration</reason>
+      </artifact>
+      <artifact>
+        <path>backend/models/db_models.py</path>
+        <kind>model</kind>
+        <symbol>CreditTransaction</symbol>
+        <lines>149-186</lines>
+        <reason>CreditTransaction model for recording payment history with action, amount, balance_after, stripe_payment_id</reason>
+      </artifact>
+
+      <!-- Auth Dependencies (REUSE) -->
+      <artifact>
+        <path>backend/auth/dependencies.py</path>
+        <kind>dependency</kind>
+        <symbol>get_current_user</symbol>
+        <lines>28-65</lines>
+        <reason>Protected route dependency for checkout endpoint - requires authentication</reason>
+      </artifact>
+      <artifact>
+        <path>backend/auth/dependencies.py</path>
+        <kind>dependency</kind>
+        <symbol>CurrentUser</symbol>
+        <lines>17-25</lines>
+        <reason>User object returned by auth dependency - has id, email, name</reason>
+      </artifact>
+
+      <!-- User Repository (Pattern Reference) -->
+      <artifact>
+        <path>backend/repositories/user_repository.py</path>
+        <kind>repository</kind>
+        <symbol>UserRepository</symbol>
+        <lines>17-206</lines>
+        <reason>Follow patterns for PaymentRepository: async/await, session injection, CRUD operations</reason>
+      </artifact>
+
+      <!-- Database Connection -->
+      <artifact>
+        <path>backend/database.py</path>
+        <kind>config</kind>
+        <symbol>get_db</symbol>
+        <reason>Async session factory for database operations - use with Depends()</reason>
+      </artifact>
+
+      <!-- Frontend Auth Components (Pattern Reference) -->
+      <artifact>
+        <path>carbonclip-ai/components/AuthContext.tsx</path>
+        <kind>component</kind>
+        <symbol>AuthContext</symbol>
+        <reason>User context pattern - refresh user data after payment success</reason>
+      </artifact>
+      <artifact>
+        <path>carbonclip-ai/components/AuthButton.tsx</path>
+        <kind>component</kind>
+        <symbol>AuthButton</symbol>
+        <reason>Button component pattern - use similar structure for UpgradeButton</reason>
+      </artifact>
+
+      <!-- Main App -->
+      <artifact>
+        <path>backend/main.py</path>
+        <kind>router</kind>
+        <reason>Add payment routes via app.include_router()</reason>
+      </artifact>
+    </code>
+
+    <dependencies>
+      <python>
+        <package version="0.115.6">fastapi</package>
+        <package version="2.11.9">pydantic</package>
+        <package version="2.0.36">sqlalchemy[asyncio]</package>
+        <package version="0.30.0">asyncpg</package>
+        <package version="1.3.2">authlib</package>
+        <package version="3.3.0">python-jose[cryptography]</package>
+        <package version="0.27.2">httpx</package>
+        <package required="true">stripe</package>
+      </python>
+      <node>
+        <package version="^19.2.0">react</package>
+        <package version="^19.2.0">react-dom</package>
+        <package version="^0.555.0">lucide-react</package>
+      </node>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="pattern">Repository pattern for database access (consistent with Stories 6.1, 6.2)</constraint>
+    <constraint type="async">All payment operations use async/await for non-blocking I/O</constraint>
+    <constraint type="security">Webhook signature verification prevents replay attacks</constraint>
+    <constraint type="security">Only authenticated users can create checkout sessions</constraint>
+    <constraint type="security">User ID passed in session metadata (not client-controlled)</constraint>
+    <constraint type="security">All financial operations logged in credit_transactions table</constraint>
+    <constraint type="auth">Use get_current_user dependency for checkout endpoint</constraint>
+    <constraint type="env">Credentials in .env: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PUBLISHABLE_KEY</constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <name>POST /api/checkout/session</name>
+      <kind>REST endpoint</kind>
+      <signature>POST /api/checkout/session - Creates Stripe Checkout session, returns { checkout_url: string }</signature>
+      <path>backend/payments/stripe_service.py</path>
+    </interface>
+    <interface>
+      <name>POST /api/webhooks/stripe</name>
+      <kind>REST endpoint</kind>
+      <signature>POST /api/webhooks/stripe - Stripe webhook handler (no auth, signature verified)</signature>
+      <path>backend/payments/stripe_service.py</path>
+    </interface>
+    <interface>
+      <name>get_current_user</name>
+      <kind>FastAPI Dependency</kind>
+      <signature>async def get_current_user(request: Request, db: AsyncSession) -> CurrentUser</signature>
+      <path>backend/auth/dependencies.py</path>
+    </interface>
+    <interface>
+      <name>UserRepository</name>
+      <kind>Repository Class</kind>
+      <signature>class UserRepository: get_user_by_id(), create_user(), get_or_create_user_by_google_id()</signature>
+      <path>backend/repositories/user_repository.py</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>Python tests use pytest with async support (pytest-asyncio). Mock external services (Stripe API). Follow patterns from test_oauth.py and test_user_repository.py. All tests in backend/tests/ directory.</standards>
+    <locations>
+      <location>backend/tests/test_stripe_service.py</location>
+      <location>backend/tests/test_webhook.py</location>
+      <location>backend/tests/test_payment_repository.py</location>
+    </locations>
+    <ideas>
+      <idea ac="1-2">Test checkout session creation returns valid Stripe URL</idea>
+      <idea ac="3">Test plan_type updates after webhook processing</idea>
+      <idea ac="4">Test credits_balance increases after successful payment</idea>
+      <idea ac="5">Test webhook signature verification rejects invalid signatures</idea>
+      <idea ac="6">Test stripe_customer_id stored in user record</idea>
+      <idea ac="7">Test credit_transactions record created with correct amount</idea>
+      <idea ac="1-7">Mock Stripe responses for all test scenarios</idea>
+    </ideas>
+  </tests>
+</story-context>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<story-context id="bmm/workflows/4-implementation/story-context" v="1.0">
+  <metadata>
+    <epicId>6</epicId>
+    <storyId>2</storyId>
+    <title>Google OAuth Authentication</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-17T18:46:00-03:00</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/6-2-google-oauth-authentication.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>to sign in with my Google account</iWant>
+    <soThat>I can securely access my clips and manage my subscription</soThat>
+    <tasks>
+      <task id="1" ac="1,2">Google Cloud Console Setup (OAuth credentials, redirect URIs, .env)</task>
+      <task id="2" ac="4,6">Backend Auth Dependencies (authlib, python-jose)</task>
+      <task id="3" ac="2,3,6">OAuth Flow Implementation (login, callback, PKCE)</task>
+      <task id="4" ac="4">JWT Token Management (RS256, access/refresh tokens)</task>
+      <task id="5" ac="5">User Repository Integration (get_or_create_user_by_google_id)</task>
+      <task id="6" ac="7">Protected Route Middleware (get_current_user dependency)</task>
+      <task id="7" ac="1,3">Frontend Auth UI (AuthButton, AuthContext)</task>
+      <task id="8" ac="1-7">Integration Testing (mocked OAuth, JWT tests)</task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <ac id="1">"Sign in with Google" button displayed when not authenticated</ac>
+    <ac id="2">Clicking button redirects to Google OAuth consent screen</ac>
+    <ac id="3">After authorization, user logged in with Google profile</ac>
+    <ac id="4">Session persists with JWT tokens (RS256 algorithm)</ac>
+    <ac id="5">google_id and profile stored in users table</ac>
+    <ac id="6">PKCE flow implemented for security</ac>
+    <ac id="7">Protected endpoints return 401 for unauthenticated requests</ac>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Security Architecture</section>
+        <snippet>CORS configured to allow frontend origin. Input validation via Pydantic. Standard JSON error responses.</snippet>
+      </doc>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>Epic Breakdown</title>
+        <section>Story 6.2: Google OAuth Authentication</section>
+        <snippet>Use authlib or python-social-auth. Implement PKCE flow. Store google_id in users table. Frontend "Sign in with Google" button.</snippet>
+      </doc>
+      <doc>
+        <path>docs/sprint-artifacts/6-1-postgresql-database-integration.md</path>
+        <title>Story 6.1</title>
+        <section>Dev Agent Record - Completion Notes</section>
+        <snippet>Repository pattern established in JobRepository. User model has google_id, email, name fields. Alembic configured for migrations.</snippet>
+      </doc>
+    </docs>
+
+    <code>
+      <file>
+        <path>backend/models/db_models.py</path>
+        <kind>model</kind>
+        <symbol>User</symbol>
+        <lines>21-53</lines>
+        <reason>User model with google_id, email, name, plan_type, credits_balance fields - use for OAuth user storage</reason>
+      </file>
+      <file>
+        <path>backend/database.py</path>
+        <kind>config</kind>
+        <symbol>get_db, AsyncSessionLocal</symbol>
+        <lines>48-65</lines>
+        <reason>Async database session dependency - use for UserRepository pattern</reason>
+      </file>
+      <file>
+        <path>backend/repositories/job_repository.py</path>
+        <kind>repository</kind>
+        <symbol>JobRepository</symbol>
+        <lines>19-84</lines>
+        <reason>Repository pattern example - follow for UserRepository implementation (async CRUD, Pydantic conversion)</reason>
+      </file>
+      <file>
+        <path>backend/main.py</path>
+        <kind>app</kind>
+        <symbol>app, lifespan</symbol>
+        <lines>24-91</lines>
+        <reason>FastAPI app with CORS middleware - add auth routes here, extend CORS for cookie credentials</reason>
+      </file>
+      <file>
+        <path>backend/requirements.txt</path>
+        <kind>config</kind>
+        <symbol>dependencies</symbol>
+        <lines>1-30</lines>
+        <reason>Add authlib, python-jose[cryptography] for OAuth and JWT</reason>
+      </file>
+      <file>
+        <path>carbonclip-ai/components/UrlInput.tsx</path>
+        <kind>component</kind>
+        <symbol>UrlInput</symbol>
+        <reason>Reference for component styling - AuthButton should follow similar patterns</reason>
+      </file>
+      <file>
+        <path>carbonclip-ai/hooks/useJobPolling.ts</path>
+        <kind>hook</kind>
+        <symbol>useJobPolling</symbol>
+        <reason>Custom hook pattern - AuthContext should follow similar state management patterns</reason>
+      </file>
+    </code>
+
+    <dependencies>
+      <python>
+        <package name="fastapi" version="0.115.6" />
+        <package name="sqlalchemy" version="2.0.36" />
+        <package name="asyncpg" version="0.30.0" />
+        <package name="alembic" version="1.14.0" />
+        <package name="pydantic" version="2.11.9" />
+        <package name="python-dotenv" version="1.1.1" />
+        <!-- Required for this story -->
+        <package name="authlib" version="*" note="OAuth 2.0 client" />
+        <package name="python-jose[cryptography]" version="*" note="JWT RS256" />
+      </python>
+      <node>
+        <package name="react" version="18.x" />
+        <package name="vite" version="latest" />
+      </node>
+    </dependencies>
+  </artifacts>
+
+  <interfaces>
+    <interface>
+      <name>GET /api/auth/login</name>
+      <kind>REST endpoint</kind>
+      <signature>GET /api/auth/login -> Redirect to Google OAuth with PKCE</signature>
+      <path>backend/auth/oauth.py (to be created)</path>
+    </interface>
+    <interface>
+      <name>GET /api/auth/callback</name>
+      <kind>REST endpoint</kind>
+      <signature>GET /api/auth/callback?code=...&amp;state=... -> Set JWT cookies, redirect to app</signature>
+      <path>backend/auth/oauth.py (to be created)</path>
+    </interface>
+    <interface>
+      <name>POST /api/auth/logout</name>
+      <kind>REST endpoint</kind>
+      <signature>POST /api/auth/logout -> Clear JWT cookies</signature>
+      <path>backend/auth/oauth.py (to be created)</path>
+    </interface>
+    <interface>
+      <name>get_db</name>
+      <kind>function dependency</kind>
+      <signature>async def get_db() -> AsyncGenerator[AsyncSession, None]</signature>
+      <path>backend/database.py:48-65</path>
+    </interface>
+    <interface>
+      <name>User model</name>
+      <kind>SQLAlchemy model</kind>
+      <signature>class User(Base): id, email, name, google_id, plan_type, credits_balance</signature>
+      <path>backend/models/db_models.py:21-53</path>
+    </interface>
+  </interfaces>
+
+  <constraints>
+    <constraint source="docs/architecture.md">Repository pattern for database access - UserRepository must follow JobRepository patterns</constraint>
+    <constraint source="docs/architecture.md">Async operations with asyncpg for non-blocking I/O</constraint>
+    <constraint source="Story 6.1">user_id nullable in jobs table for backward compatibility - auth is optional for MVP</constraint>
+    <constraint source="docs/epics.md">Use RS256 (asymmetric) for JWT signing - public key can be shared for verification</constraint>
+    <constraint source="docs/epics.md">Implement PKCE flow for security</constraint>
+    <constraint source="Security">Credentials in .env only (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, JWT keys)</constraint>
+    <constraint source="Security">httpOnly cookies for token storage - prevent XSS</constraint>
+    <constraint source="CORS">allow_credentials=True already set in main.py - ensure SameSite cookie policy</constraint>
+  </constraints>
+
+  <tests>
+    <standards>Follow pytest-asyncio patterns from test_database.py and test_job_repository.py. Mock external services (Google OAuth). Use async test fixtures. Test both success and error paths.</standards>
+    <locations>
+      <location>backend/tests/test_oauth.py (to be created)</location>
+      <location>backend/tests/test_jwt.py (to be created)</location>
+      <location>backend/tests/test_user_repository.py (to be created)</location>
+    </locations>
+    <ideas>
+      <idea ac="1">Verify AuthButton renders when user not authenticated</idea>
+      <idea ac="2">Test /api/auth/login generates valid PKCE and redirects to Google</idea>
+      <idea ac="3">Test /api/auth/callback creates/updates user and sets JWT cookies</idea>
+      <idea ac="4">Test JWT creation with RS256, verify token expiration</idea>
+      <idea ac="5">Test get_or_create_user_by_google_id creates new user on first login</idea>
+      <idea ac="5">Test get_or_create_user_by_google_id returns existing user on subsequent logins</idea>
+      <idea ac="6">Test PKCE code_verifier/code_challenge generation</idea>
+      <idea ac="7">Test protected endpoint returns 401 without token</idea>
+      <idea ac="7">Test protected endpoint returns 200 with valid token</idea>
+    </ideas>
+  </tests>
+</story-context>

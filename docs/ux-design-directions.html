@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BellionClips Design Directions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .mockup-container {
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans">
+    <div class="max-w-7xl mx-auto p-8">
+        <header class="mb-8 text-center">
+            <h1 class="text-4xl font-bold mb-2 text-gray-900">Design Direction Showcase</h1>
+            <p class="text-xl text-gray-600">Exploring the structural foundation of BellionClips</p>
+        </header>
+
+        <div class="grid grid-cols-1 gap-12">
+
+            <!-- Direction 1: Immersive Studio (Recommended) -->
+            <div class="space-y-4">
+                <div class="flex justify-between items-end border-b pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-blue-900">Direction 1: Immersive Studio</h2>
+                        <p class="text-gray-600">Sidebar navigation, dark cinematic canvas, focus on creation.</p>
+                    </div>
+                    <span
+                        class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">Recommended</span>
+                </div>
+
+                <div
+                    class="mockup-container rounded-xl shadow-2xl border border-gray-800 bg-[#0f0f12] flex overflow-hidden relative">
+                    <!-- Sidebar -->
+                    <div class="w-64 bg-[#0f0f12] border-r border-gray-800 flex flex-col p-4">
+                        <div class="text-2xl font-bold text-white mb-8 flex items-center gap-2">
+                            <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg"></div>
+                            Bellion
+                        </div>
+                        <nav class="space-y-2 flex-1">
+                            <a href="#"
+                                class="flex items-center gap-3 px-4 py-3 bg-[#1a1a20] text-white rounded-lg border border-gray-700">
+                                <i data-lucide="plus-circle" class="w-5 h-5 text-purple-400"></i> New Project
+                            </a>
+                            <a href="#"
+                                class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-[#1a1a20] rounded-lg transition">
+                                <i data-lucide="grid" class="w-5 h-5"></i> Dashboard
+                            </a>
+                            <a href="#"
+                                class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-[#1a1a20] rounded-lg transition">
+                                <i data-lucide="history" class="w-5 h-5"></i> History
+                            </a>
+                        </nav>
+                        <div class="p-4 bg-[#1a1a20] rounded-xl border border-gray-800">
+                            <div class="text-xs text-gray-400 mb-2">Credits Remaining</div>
+                            <div class="text-xl font-bold text-white">120m</div>
+                            <div class="w-full bg-gray-800 h-1 mt-2 rounded-full">
+                                <div class="bg-blue-500 w-2/3 h-1 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Canvas -->
+                    <div class="flex-1 p-8 overflow-y-auto bg-[#0f0f12]">
+                        <div class="max-w-4xl mx-auto">
+                            <div class="text-center mb-12 py-12">
+                                <h1 class="text-4xl font-bold text-white mb-4">Create Viral Magic</h1>
+                                <p class="text-gray-400 mb-8">Paste a YouTube link to generate shorts, reels, and
+                                    tiktoks instantly.</p>
+
+                                <div class="relative max-w-2xl mx-auto">
+                                    <input type="text" placeholder="Paste YouTube URL here..."
+                                        class="w-full py-4 px-6 rounded-full bg-[#1a1a20] border border-gray-700 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-lg pl-14">
+                                    <i data-lucide="link"
+                                        class="absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-500 w-6 h-6"></i>
+                                    <button
+                                        class="absolute right-2 top-2 bottom-2 px-6 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold rounded-full transition shadow-lg shadow-purple-500/20">
+                                        Generate
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h3 class="text-gray-400 font-semibold mb-4">Recent Projects</h3>
+                            <div class="grid grid-cols-3 gap-6">
+                                <!-- Card 1 -->
+                                <div
+                                    class="group relative aspect-[9/16] bg-[#1a1a20] rounded-xl overflow-hidden border border-gray-800 hover:border-purple-500/50 transition cursor-pointer">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10">
+                                    </div>
+                                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&q=80"
+                                        class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-500">
+                                    <div class="absolute bottom-4 left-4 right-4 z-20">
+                                        <div class="text-white font-bold truncate">Podcast Ep #42</div>
+                                        <div class="text-xs text-gray-400 flex items-center gap-1 mt-1">
+                                            <span class="w-2 h-2 rounded-full bg-green-500"></span> Ready • 12 clips
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Card 2 -->
+                                <div
+                                    class="group relative aspect-[9/16] bg-[#1a1a20] rounded-xl overflow-hidden border border-gray-800 hover:border-purple-500/50 transition cursor-pointer">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10">
+                                    </div>
+                                    <div class="absolute inset-0 flex items-center justify-center z-20">
+                                        <div
+                                            class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center animate-pulse">
+                                            <i data-lucide="loader-2" class="w-6 h-6 text-blue-400 animate-spin"></i>
+                                        </div>
+                                    </div>
+                                    <div class="absolute bottom-4 left-4 right-4 z-20">
+                                        <div class="text-white font-bold truncate">Tech Review 2025</div>
+                                        <div class="text-xs text-blue-400 flex items-center gap-1 mt-1">
+                                            Processing... 45%
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Add New -->
+                                <div
+                                    class="aspect-[9/16] bg-[#1a1a20] rounded-xl border border-gray-800 border-dashed flex flex-col items-center justify-center text-gray-500 hover:text-white hover:border-gray-600 transition cursor-pointer">
+                                    <i data-lucide="plus" class="w-8 h-8 mb-2"></i>
+                                    <span class="text-sm font-medium">New Project</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direction 2: Simple Dashboard -->
+            <div class="space-y-4">
+                <div class="flex justify-between items-end border-b pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Direction 2: Simple Dashboard</h2>
+                        <p class="text-gray-600">Top navigation, light mode, clean card grid.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="mockup-container rounded-xl shadow-xl border border-gray-200 bg-gray-50 flex flex-col overflow-hidden relative">
+                    <!-- Top Nav -->
+                    <div class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8">
+                        <div class="flex items-center gap-8">
+                            <div class="text-xl font-bold text-gray-900">BellionClips</div>
+                            <nav class="flex gap-6">
+                                <a href="#" class="text-gray-900 font-medium border-b-2 border-black py-5">Dashboard</a>
+                                <a href="#" class="text-gray-500 hover:text-gray-900 font-medium py-5">Projects</a>
+                                <a href="#" class="text-gray-500 hover:text-gray-900 font-medium py-5">Settings</a>
+                            </nav>
+                        </div>
+                        <button class="px-4 py-2 bg-black text-white rounded-lg font-medium hover:bg-gray-800">New
+                            Project</button>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="flex-1 p-8 overflow-y-auto">
+                        <div class="max-w-6xl mx-auto">
+                            <div class="flex justify-between items-center mb-8">
+                                <h2 class="text-2xl font-bold text-gray-900">Your Projects</h2>
+                                <div class="flex gap-2">
+                                    <input type="text" placeholder="Search..."
+                                        class="px-4 py-2 border rounded-lg bg-white">
+                                    <select class="px-4 py-2 border rounded-lg bg-white">
+                                        <option>All Status</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-4 gap-6">
+                                <!-- Card -->
+                                <div
+                                    class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition">
+                                    <div class="aspect-video bg-gray-100 rounded-lg mb-4 relative overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&q=80"
+                                            class="w-full h-full object-cover">
+                                        <span
+                                            class="absolute top-2 right-2 px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded">DONE</span>
+                                    </div>
+                                    <h3 class="font-bold text-gray-900 mb-1">Podcast Ep #42</h3>
+                                    <p class="text-sm text-gray-500 mb-4">Dec 03, 2025 • 12 clips</p>
+                                    <button
+                                        class="w-full py-2 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50">View
+                                        Clips</button>
+                                </div>
+                                <!-- Card -->
+                                <div
+                                    class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition">
+                                    <div
+                                        class="aspect-video bg-gray-100 rounded-lg mb-4 relative flex items-center justify-center">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-gray-400">45%</div>
+                                            <div class="text-xs text-gray-400">Processing</div>
+                                        </div>
+                                    </div>
+                                    <h3 class="font-bold text-gray-900 mb-1">Tech Review</h3>
+                                    <p class="text-sm text-gray-500 mb-4">Just now</p>
+                                    <button
+                                        class="w-full py-2 bg-gray-100 text-gray-400 rounded-lg text-sm font-medium cursor-not-allowed">Processing...</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

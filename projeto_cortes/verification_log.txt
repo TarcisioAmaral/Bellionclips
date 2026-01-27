@@ -1,0 +1,205 @@
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+Starting Viral Cuts SaaS Engine...
+Initializing Transcriber...
+Initialized Transcriber with WhisperX API at http://localhost:9000
+Transcriber initialized successfully!
+Initializing SmartCropper...
+SmartCropper initialized successfully!
+Initializing ViralCutsCrew...
+File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING:root:Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING:root:Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+ViralCutsCrew initialized successfully!
+Initializing SeoCrew...
+File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING:root:Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING:root:Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+SeoCrew initialized successfully!
+
+Processing C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4...
+Transcribing C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 via WhisperX API...
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1764089901.139197   40300 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Transcription complete. Found 1449 segments.
+Analyzing content for viral clips...
++-------------------------- Crew Execution Started ---------------------------+
+|                                                                             |
+|  Crew Execution Started                                                     |
+|  Name: crew                                                                 |
+|  ID: 72d7acde-d024-40ef-a540-889104778903                                   |
+|  Tool Args:                                                                 |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
+[EventBus Error] Handler 'on_agent_logs_started' failed for event 'AgentLogsStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_llm_call_started' failed for event 'LLMCallStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_llm_call_completed' failed for event 'LLMCallCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_agent_logs_execution' failed for event 'AgentLogsExecutionEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_task_completed' failed for event 'TaskCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_crew_completed' failed for event 'CrewKickoffCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+DEBUG: Crew returned type: <class 'crewai.crews.crew_output.CrewOutput'>
+DEBUG: Crew result: ```json
+[
+    {
+        "start_time": 0.03,
+        "end_time": 21.87,
+        "title": "No Pessimists in Business!",
+        "virality_score": 9,
+        "reasoning": "This clip captures a universal truth about entrepreneurshipùpessimism stifles success. The engaging delivery promises to resonate with aspiring entrepreneurs and inspire positive thinking."
+    },
+    {
+        "start_time": 39.40,
+        "end_time": 45.61,
+        "title": "Sales or Death!",
+        "virality_score": 10,
+        "reasoning": "The intense statement 'If you're not selling, you're closing' creates urgency and hits hard. It's a stark reminder of the importance of sales in business that viewers will likely share and discuss."
+    },
+    {
+        "start_time": 4541.58,
+        "end_time": 4553.54,
+        "title": "Cultural Impact on Business Success",
+        "virality_score": 8,
+        "reasoning": "The discussion about how culture drives business success is insightful and relevant for many. It offers deeper knowledge about the business landscape, which is valuable for entrepreneurs."
+    },
+    {
+        "start_time": 4283.32,
+        "end_time": 4290.29,
+        "title": "Optimism of Successful Entrepreneurs",
+        "virality_score": 7,
+        "reasoning": "This insight blends inspiration with practical advice, showcasing the often-overlooked mindset of entrepreneurs, which can motivate a wide audience of business aspirants."
+    },
+    {
+        "start_time": 4701.64,
+        "end_time": 4719.35,
+        "title": "The Power of Cash Flow",
+        "virality_score": 9,
+        "reasoning": "Strong emphasis on cash flow management connects with both experienced business owners and novices. This clip delivers high-value content that can provoke action and conversations."
+    }
+]
+```
+DEBUG: Cleaned result: 
+[
+    {
+        "start_time": 0.03,
+        "end_time": 21.87,
+        "title": "No Pessimists in Business!",
+        "virality_score": 9,
+        "reasoning": "This clip captures a universal truth about entrepreneurshipùpessimism stifles success. The engaging delivery promises to resonate with aspiring entrepreneurs and inspire positive thinking."
+    },
+    {
+        "start_time": 39.40,
+        "end_time": 45.61,
+        "title": "Sales or Death!",
+        "virality_score": 10,
+        "reasoning": "The intense statement 'If you're not selling, you're closing' creates urgency and hits hard. It's a stark reminder of the importance of sales in business that viewers will likely share and discuss."
+    },
+    {
+        "start_time": 4541.58,
+        "end_time": 4553.54,
+        "title": "Cultural Impact on Business Success",
+        "virality_score": 8,
+        "reasoning": "The discussion about how culture drives business success is insightful and relevant for many. It offers deeper knowledge about the business landscape, which is valuable for entrepreneurs."
+    },
+    {
+        "start_time": 4283.32,
+        "end_time": 4290.29,
+        "title": "Optimism of Successful Entrepreneurs",
+        "virality_score": 7,
+        "reasoning": "This insight blends inspiration with practical advice, showcasing the often-overlooked mindset of entrepreneurs, which can motivate a wide audience of business aspirants."
+    },
+    {
+        "start_time": 4701.64,
+        "end_time": 4719.35,
+        "title": "The Power of Cash Flow",
+        "virality_score": 9,
+        "reasoning": "Strong emphasis on cash flow management connects with both experienced business owners and novices. This clip delivers high-value content that can provoke action and conversations."
+    }
+]
+
+DEBUG: Parsed clips_data type: <class 'list'>
+DEBUG: Parsed clips_data: [{'start_time': 0.03, 'end_time': 21.87, 'title': 'No Pessimists in Business!', 'virality_score': 9, 'reasoning': 'This clip captures a universal truth about entrepreneurshipùpessimism stifles success. The engaging delivery promises to resonate with aspiring entrepreneurs and inspire positive thinking.'}, {'start_time': 39.4, 'end_time': 45.61, 'title': 'Sales or Death!', 'virality_score': 10, 'reasoning': "The intense statement 'If you're not selling, you're closing' creates urgency and hits hard. It's a stark reminder of the importance of sales in business that viewers will likely share and discuss."}, {'start_time': 4541.58, 'end_time': 4553.54, 'title': 'Cultural Impact on Business Success', 'virality_score': 8, 'reasoning': 'The discussion about how culture drives business success is insightful and relevant for many. It offers deeper knowledge about the business landscape, which is valuable for entrepreneurs.'}, {'start_time': 4283.32, 'end_time': 4290.29, 'title': 'Optimism of Successful Entrepreneurs', 'virality_score': 7, 'reasoning': 'This insight blends inspiration with practical advice, showcasing the often-overlooked mindset of entrepreneurs, which can motivate a wide audience of business aspirants.'}, {'start_time': 4701.64, 'end_time': 4719.35, 'title': 'The Power of Cash Flow', 'virality_score': 9, 'reasoning': 'Strong emphasis on cash flow management connects with both experienced business owners and novices. This clip delivers high-value content that can provoke action and conversations.'}]
+Found 5 clips. Starting editing and SEO generation...
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_No_Pessimists_in_Business_SEO.txt...
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (0.03 - 21.87)
++-------------------------- Crew Execution Started ---------------------------+
+|                                                                             |
+|  Crew Execution Started                                                     |
+|  Name: crew                                                                 |
+|  ID: 22977455-66a3-4cee-b211-de10269726a4                                   |
+|  Tool Args:                                                                 |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
+[EventBus Error] Handler 'on_agent_logs_started' failed for event 'AgentLogsStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_llm_call_started' failed for event 'LLMCallStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+Failed to process clip 1: 'VideoFileClip' object has no attribute 'subclipped'
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_Sales_or_Death_SEO.txt...Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (39.4 - 45.61)
+
++-------------------------- Crew Execution Started ---------------------------+
+|                                                                             |
+|  Crew Execution Started                                                     |
+|  Name: crew                                                                 |
+|  ID: 22977455-66a3-4cee-b211-de10269726a4                                   |
+|  Tool Args:                                                                 |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
+[EventBus Error] Handler 'on_agent_logs_started' failed for event 'AgentLogsStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+Failed to process clip 2: 'VideoFileClip' object has no attribute 'subclipped'
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cultural_Impact_on_Business_Success_SEO.txt...Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (4541.58 - 4553.54)
+
++-------------------------- Crew Execution Started ---------------------------+
+|                                                                             |
+|  Crew Execution Started                                                     |
+|  Name: crew                                                                 |
+|  ID: 22977455-66a3-4cee-b211-de10269726a4                                   |
+|  Tool Args:                                                                 |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
+[EventBus Error] Handler 'on_agent_logs_started' failed for event 'AgentLogsStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+Failed to process clip 3: 'VideoFileClip' object has no attribute 'subclipped'
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (4283.32 - 4290.29)
+Failed to process clip 4: 'VideoFileClip' object has no attribute 'subclipped'
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (4701.64 - 4719.35)
+Failed to process clip 5: 'VideoFileClip' object has no attribute 'subclipped'
+
+Video processing complete. Waiting for any remaining SEO tasks...
+[EventBus Error] Handler 'on_agent_logs_execution' failed for event 'AgentLogsExecutionEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_task_completed' failed for event 'TaskCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_crew_completed' failed for event 'CrewKickoffCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cultural_Impact_on_Business_Success_SEO.txt
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Optimism_of_Successful_Entrepreneurs_SEO.txt...
+[EventBus Error] Handler 'on_crew_started' failed for event 'CrewKickoffStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_agent_logs_started' failed for event 'AgentLogsStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_llm_call_started' failed for event 'LLMCallStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_llm_call_completed' failed for event 'LLMCallCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_agent_logs_execution' failed for event 'AgentLogsExecutionEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_task_completed' failed for event 'TaskCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_crew_completed' failed for event 'CrewKickoffCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_Sales_or_Death_SEO.txt
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_The_Power_of_Cash_Flow_SEO.txt...
+[EventBus Error] Handler 'on_crew_started' failed for event 'CrewKickoffStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_agent_logs_started' failed for event 'AgentLogsStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_llm_call_started' failed for event 'LLMCallStartedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_llm_call_completed' failed for event 'LLMCallCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_agent_logs_execution' failed for event 'AgentLogsExecutionEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_task_completed' failed for event 'TaskCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_crew_completed' failed for event 'CrewKickoffCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_No_Pessimists_in_Business_SEO.txt
+[EventBus Error] Handler 'on_agent_logs_execution' failed for event 'AgentLogsExecutionEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_task_completed' failed for event 'TaskCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_crew_completed' failed for event 'CrewKickoffCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Optimism_of_Successful_Entrepreneurs_SEO.txt
+[EventBus Error] Handler 'on_agent_logs_execution' failed for event 'AgentLogsExecutionEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_task_completed' failed for event 'TaskCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+[EventBus Error] Handler 'on_crew_completed' failed for event 'CrewKickoffCompletedEvent': 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_The_Power_of_Cash_Flow_SEO.txt
+All processing complete!

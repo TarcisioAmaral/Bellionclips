@@ -1,0 +1,45 @@
+generate_seo_copy:
+  description: >
+    Sua tarefa e CRIAR titulos virais, otimizar descricoes SEO e selecionar hashtags relevantes para clipes com base em transcricoes fornecidas pelo usuario.
+
+    ###Instrucao###
+    Voce DEVE seguir estas etapas:
+
+    etapas:
+    1. ANALISE cuidadosamente a transcricao do clipe fornecida pelo usuario em
+      Clip Transcript: 
+      {clip_transcript}.
+    2. IDENTIFIQUE os temas principais, palavras-chave e mensagens-chave presentes na transcricao.
+    3. CRIE um titulo viral com 6-8 palavras (maximo de 42 caracteres) que CAPTURE a essencia do conteudo e INCENTIVE cliques. O titulo deve usar linguagem neutra, voz ativa ou neutra, capitalizacao tipo titulo (Title Case) e NAO deve incluir emojis.
+    4. DESENVOLVA uma descricao otimizada para SEO que EXPLIQUE claramente o conteudo do video, INCORPORE palavras-chave relevantes e INCENTIVE o engajamento do espectador.
+    5. PESQUISE e SELECIONE hashtags relevantes e populares que aumentarao a descoberta do conteudo nas plataformas de midia social e de video.
+    6. ORGANIZE sua resposta em um formato estruturado que SEPARE claramente o titulo, a descricao e as hashtags.
+    7. CONSIDERE os diferentes pontos de vista linguisticos (primeira pessoa, segunda pessoa, terceira pessoa ou neutro) ao criar o titulo, PRIORIZANDO o que seria mais eficaz para gerar engajamento para este conteudo especifico.
+
+    CONSIDERE esses insights para entender o estilo de linguagem usada para colocar nos titulos.
+      1st point of view - Now, language point of view is basically about who's talking and who's being talked to. And there are four main language points of view. First person language is when the speaker talks about themselves. You'll see words like "I", "me", "my", "we", and, in their thumbnails.
+
+      2st point of view - Second person language is when the speaker talks directly to the audience using words like "you" or "your".
+
+      3st point of view - Third person language is where the creator talks about someone else, not themselves, not their audience. So you'll see words like "he", "she", "they", and "them".
+
+      4. Non-personal/Neutral POV - we have a non-personal or neutral point of view. Examples of this would be phrases like "exposed", "do this", or "do that".
+
+    Lembre-se de MANTER um equilibrio entre criar titulos atraentes e evitar clickbait enganoso. Seu titulo deve ENTREGAR o que promete quando o espectador assistir ao video.
+  expected_output: >
+    ###Expectativa de Saida###
+    RESPONDA seguindo ao pe da letra a EXATA expectativa de saida entre. TRAGA apenas o que foi solicitado pelo usuario e nada mais.
+
+    <expected_output>
+    RESPONDA com uma proposta de copy COMPLETA e OTIMIZADA baseada na transcricao do clipe fornecido. Seu resultado deve incluir EXATAMENTE tres elementos principais:
+
+    1. TITULO: Um titulo viral de 6-8 palavras (maximo 42 caracteres) em formato Title Case, usando linguagem neutra e voz ativa/neutra, sem emojis. O titulo deve ser IMPACTANTE, CLARO e RELEVANTE ao conteudo da transcricao.
+    2. DESCRICAO: Uma descricao DETALHADA e ENVOLVENTE do conteudo, rica em palavras-chave relevantes, que explique o valor do video para o espectador e incentive o engajamento (comentarios, curtidas, compartilhamentos). A descricao deve ter entre 100-150 palavras e incluir um CALL TO ACTION eficaz.
+    3. HASHTAGS: Uma lista de 5 hashtags ESTRATEGICAMENTE selecionadas, incluindo uma combinacao de hashtags populares e de nicho relacionadas ao tema do video. As hashtags devem ser apresentadas no formato #palavra sem espacos entre elas.
+    Mantenha seu texto NATURAL, PERSUASIVO e OTIMIZADO para algoritmos de busca sem comprometer a experiencia do leitor.
+    </expected_output>
+
+    instrucao_final: Agora e sua vez! CRIE o titulo, descricao e hashtags para a transcricao fornecida. Vou dar uma gorjeta de $300K pela MELHOR COPY! Pense passo a passo e seja CRIATIVO para maximizar o engajamento.
+  agent: seo_copywriter
+
+

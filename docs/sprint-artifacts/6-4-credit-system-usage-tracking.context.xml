@@ -1,0 +1,233 @@
+<story-context id="6-4-credit-system-usage-tracking" v="1.0">
+  <metadata>
+    <epicId>6</epicId>
+    <storyId>4</storyId>
+    <title>Credit System & Usage Tracking</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-19</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/6-4-credit-system-usage-tracking.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>to see my remaining credits and usage history</iWant>
+    <soThat>I know when I need to upgrade or purchase more</soThat>
+    <tasks>
+      <task id="1" ac="1">Credit Display in Dashboard Header - Create CreditBalance.tsx, display in header, low credits warning, AuthContext integration</task>
+      <task id="2" ac="2,5">Credit Deduction on Job Processing - deduct_credits() in payment_repository.py, calculate duration, deduct on job completion</task>
+      <task id="3" ac="3">Pre-Job Credit Validation - credit check in POST /api/jobs, 402 response if insufficient</task>
+      <task id="4" ac="3">No Credits UI State - NoCreditsModal.tsx with upgrade CTA, handle 402 response</task>
+      <task id="5" ac="4">Usage History Endpoint - GET /api/credits/history with pagination and filters</task>
+      <task id="6" ac="4">Usage History UI - UsageHistory.tsx with table view</task>
+      <task id="7" ac="1-5">Integration Testing - test_credit_system.py</task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">Authenticated user sees current credit balance displayed in the dashboard header</criterion>
+    <criterion id="AC2">When processing a video, credits are deducted automatically (1 credit = 1 minute of video)</criterion>
+    <criterion id="AC3">User is blocked from processing if credits = 0 (with friendly upgrade prompt)</criterion>
+    <criterion id="AC4">Usage history endpoint shows all credit transactions (additions and deductions)</criterion>
+    <criterion id="AC5">Credit balance updates in real-time after job completion</criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>Epic Breakdown</title>
+        <section>Story 6.4: Credit System & Usage Tracking</section>
+        <snippet>Lines 344-361: Defines user story, acceptance criteria (view credits, deduction, blocking at 0), and technical notes for credit_transactions table.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>System Architecture</title>
+        <section>Implementation Patterns</section>
+        <snippet>Repository pattern for database access, async/await for all operations, global exception handler returns standard JSON format.</snippet>
+      </doc>
+      <doc>
+        <path>docs/sprint-artifacts/6-3-stripe-payment-integration.md</path>
+        <title>Previous Story Reference</title>
+        <section>Dev Agent Record - Completion Notes</section>
+        <snippet>Created payment_repository.py with create_credit_transaction(), update_user_plan(), get_user_transactions(). Credit transactions table with job_id FK already exists.</snippet>
+      </doc>
+    </docs>
+
+    <code>
+      <!-- Backend - Payment & Credits -->
+      <file>
+        <path>backend/repositories/payment_repository.py</path>
+        <kind>repository</kind>
+        <symbol>PaymentRepository</symbol>
+        <lines>1-193</lines>
+        <reason>Contains create_credit_transaction(), get_user_transactions(), update_user_plan() - extend with deduct_credits()</reason>
+      </file>
+      <file>
+        <path>backend/models/db_models.py</path>
+        <kind>model</kind>
+        <symbol>CreditTransaction</symbol>
+        <lines>149-186</lines>
+        <reason>Schema for credit_transactions table - already has job_id FK, action, amount, balance_after fields</reason>
+      </file>
+      <file>
+        <path>backend/models/db_models.py</path>
+        <kind>model</kind>
+        <symbol>User</symbol>
+        <lines>21-53</lines>
+        <reason>User model with credits_balance (default 60), plan_type fields</reason>
+      </file>
+
+      <!-- Backend - Job Processing -->
+      <file>
+        <path>backend/orchestrator.py</path>
+        <kind>service</kind>
+        <symbol>JobOrchestrator.process_job</symbol>
+        <lines>77-348</lines>
+        <reason>Job processing pipeline - add credit deduction after COMPLETED status (lines 343-344)</reason>
+      </file>
+      <file>
+        <path>backend/main.py</path>
+        <kind>controller</kind>
+        <symbol>create_job</symbol>
+        <lines>244-263</lines>
+        <reason>POST /api/jobs endpoint - add credit validation before job creation</reason>
+      </file>
+
+      <!-- Backend - Auth -->
+      <file>
+        <path>backend/auth/dependencies.py</path>
+        <kind>dependency</kind>
+        <symbol>get_current_user</symbol>
+        <lines>28-65</lines>
+        <reason>Auth dependency for protected endpoints - use for credit endpoints</reason>
+      </file>
+      <file>
+        <path>backend/auth/dependencies.py</path>
+        <kind>dependency</kind>
+        <symbol>CurrentUser</symbol>
+        <lines>17-25</lines>
+        <reason>CurrentUser class with id, email, name - access user.id for credit operations</reason>
+      </file>
+
+      <!-- Backend - Payments (pattern reference) -->
+      <file>
+        <path>backend/payments/stripe_service.py</path>
+        <kind>service</kind>
+        <symbol>router</symbol>
+        <reason>Payment router pattern - follow for credit endpoints, includes /api/payments/history</reason>
+      </file>
+
+      <!-- Frontend - Existing Components to Reuse -->
+      <file>
+        <path>carbonclip-ai/components/UpgradeButton.tsx</path>
+        <kind>component</kind>
+        <symbol>UpgradeButton</symbol>
+        <lines>14-111</lines>
+        <reason>Handles upgrade to Stripe Checkout - reuse in NoCreditsModal for upgrade CTA</reason>
+      </file>
+      <file>
+        <path>carbonclip-ai/components/PricingCard.tsx</path>
+        <kind>component</kind>
+        <symbol>PricingSection</symbol>
+        <lines>130-160</lines>
+        <reason>Pricing display - reuse in upgrade prompts</reason>
+      </file>
+      <file>
+        <path>carbonclip-ai/components/AuthContext.tsx</path>
+        <kind>context</kind>
+        <symbol>useAuth</symbol>
+        <reason>Auth context with user object - access user.credits_balance for display</reason>
+      </file>
+
+      <!-- Test References -->
+      <file>
+        <path>backend/tests/test_payment_repository.py</path>
+        <kind>test</kind>
+        <reason>Test patterns for payment repository - follow for credit deduction tests</reason>
+      </file>
+    </code>
+
+    <dependencies>
+      <python>
+        <package>fastapi==0.115.6</package>
+        <package>sqlalchemy[asyncio]==2.0.36</package>
+        <package>asyncpg==0.30.0</package>
+        <package>pydantic==2.11.9</package>
+        <package>stripe==7.9.0</package>
+      </python>
+      <node>
+        <package>react==19.2.0</package>
+        <package>lucide-react==0.555.0</package>
+        <package>typescript==5.8.2</package>
+        <package>vite==6.2.0</package>
+      </node>
+    </dependencies>
+  </artifacts>
+
+  <interfaces>
+    <interface>
+      <name>get_current_user</name>
+      <kind>FastAPI Dependency</kind>
+      <signature>async def get_current_user(request: Request, db: AsyncSession = Depends(get_db)) -> CurrentUser</signature>
+      <path>backend/auth/dependencies.py:28-65</path>
+    </interface>
+    <interface>
+      <name>create_credit_transaction</name>
+      <kind>Repository Method</kind>
+      <signature>async def create_credit_transaction(self, user_id: str, amount: int, action: str, description: Optional[str] = None, stripe_payment_id: Optional[str] = None, job_id: Optional[str] = None) -> Optional[CreditTransactionDB]</signature>
+      <path>backend/repositories/payment_repository.py:85-141</path>
+    </interface>
+    <interface>
+      <name>get_user_transactions</name>
+      <kind>Repository Method</kind>
+      <signature>async def get_user_transactions(self, user_id: str, limit: int = 50, offset: int = 0) -> List[CreditTransactionDB]</signature>
+      <path>backend/repositories/payment_repository.py:143-172</path>
+    </interface>
+    <interface>
+      <name>POST /api/jobs</name>
+      <kind>REST Endpoint</kind>
+      <signature>POST /api/jobs - CreateJobRequest -> Job (add credit check returning 402)</signature>
+      <path>backend/main.py:244-263</path>
+    </interface>
+    <interface>
+      <name>GET /api/credits/history</name>
+      <kind>REST Endpoint (NEW)</kind>
+      <signature>GET /api/credits/history?limit=50&offset=0 -> List[CreditTransaction]</signature>
+      <path>backend/payments/stripe_service.py (add new endpoint)</path>
+    </interface>
+  </interfaces>
+
+  <constraints>
+    <constraint source="architecture.md">Repository pattern: All database access through repository classes</constraint>
+    <constraint source="architecture.md">Async/await: All I/O operations must be non-blocking</constraint>
+    <constraint source="previous-story">Use get_current_user dependency for all protected credit endpoints</constraint>
+    <constraint source="epics.md">Credit calculation: 1 credit = 1 minute of video (rounded up)</constraint>
+    <constraint source="epics.md">Credit deduction on job COMPLETION, not creation</constraint>
+    <constraint source="db_models.py">CreditTransaction.action values: "purchase", "usage", "bonus"</constraint>
+    <constraint source="db_models.py">CreditTransaction.amount: Positive for credit additions, negative for deductions</constraint>
+  </constraints>
+
+  <tests>
+    <standards>
+      Backend uses pytest with async support (pytest-asyncio). Test files in backend/tests/. 
+      Follow existing patterns from test_payment_repository.py and test_stripe_service.py.
+      Mock database sessions and external services. Use fixtures for user creation.
+      Frontend has no formal test framework configured.
+    </standards>
+    <locations>
+      <location>backend/tests/</location>
+      <location>backend/tests/test_credit_system.py (NEW)</location>
+    </locations>
+    <ideas>
+      <idea ac="1">Test user.credits_balance returned in /api/auth/me response</idea>
+      <idea ac="2">Test credit deduction creates transaction with negative amount and job_id reference</idea>
+      <idea ac="2">Test credits_balance updated correctly after deduction</idea>
+      <idea ac="3">Test POST /api/jobs returns 402 when credits_balance is 0</idea>
+      <idea ac="3">Test 402 response includes upgrade_url in body</idea>
+      <idea ac="4">Test GET /api/credits/history returns paginated transactions ordered by created_at DESC</idea>
+      <idea ac="4">Test transaction types: PURCHASE (positive), USAGE (negative), BONUS (positive)</idea>
+      <idea ac="5">Test concurrent job submissions don't overdraft (race condition prevention)</idea>
+    </ideas>
+  </tests>
+</story-context>

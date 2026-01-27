@@ -1,0 +1,118 @@
+<story-context id=".bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>2</epicId>
+    <storyId>2.1</storyId>
+    <title>YouTube Download Integration</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-04</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/2-1-youtube-download-integration.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>the system to download a video from a provided URL</iWant>
+    <soThat>it can be processed locally</soThat>
+    <tasks>
+- [ ] **Task 1: Implement Download Logic Integration (AC: 2, 3)**
+  - [ ] Identify the download function in `projeto_cortes/src/viral_cuts` (or equivalent).
+  - [ ] Create a wrapper in `backend/orchestrator.py` to invoke this function.
+  - [ ] Ensure the output directory `videos_output/raw` exists or is created.
+- [ ] **Task 2: Update Job State Machine (AC: 4)**
+  - [ ] Update `backend/models.py` (if needed) to include `DOWNLOADING` and `DOWNLOADED` statuses.
+  - [ ] Implement state transition logic in `backend/orchestrator.py`.
+- [ ] **Task 3: Connect API Endpoint (AC: 1, 5)**
+  - [ ] Update `POST /api/jobs` in `backend/routes/jobs.py` (or `main.py`) to trigger the download task (background task).
+  - [ ] Add validation for YouTube URLs (regex or library check).
+  - [ ] Implement error handling to catch download exceptions and update job status to `FAILED`.
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+1.  **API Submission:** The `POST /api/jobs` endpoint accepts a valid YouTube URL in the request body.
+2.  **Download Execution:** The Orchestrator successfully invokes the download logic from `projeto_cortes` (via import or subprocess).
+3.  **File Storage:** The downloaded video file is saved to `videos_output/raw` with a unique filename (or ID-based name).
+4.  **State Transitions:**
+    -   Job status transitions to `DOWNLOADING` when the process starts.
+    -   Job status transitions to `DOWNLOADED` upon successful completion.
+5.  **Error Handling:** Invalid URLs or download failures result in a `FAILED` job status and a descriptive error message.
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/PRD.md</path>
+        <title>Product Requirements Document</title>
+        <section>Video Processing Pipeline</section>
+        <snippet>FR11: Download: The system downloads the highest quality available video and audio from the provided YouTube link.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Integration Points</section>
+        <snippet>Backend <-> Engines: The Orchestrator imports projeto_cortes modules directly where possible. If strict isolation is needed, it uses subprocess.run().</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Data Architecture</section>
+        <snippet>Job Model includes status: QUEUED, PROCESSING, COMPLETED, FAILED. Current stage: downloading, transcribing, cutting, captioning.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <item>
+        <path>backend/orchestrator.py</path>
+        <kind>service</kind>
+        <symbol>OrchestratorService</symbol>
+        <reason>Core logic for managing job state and triggering download.</reason>
+      </item>
+      <item>
+        <path>backend/models.py</path>
+        <kind>model</kind>
+        <symbol>Job</symbol>
+        <reason>Job model needs to support new statuses (DOWNLOADING, DOWNLOADED).</reason>
+      </item>
+      <item>
+        <path>backend/main.py</path>
+        <kind>controller</kind>
+        <symbol>create_job</symbol>
+        <reason>Endpoint to trigger the download process.</reason>
+      </item>
+    </code>
+    <dependencies>
+      <dep>yt-dlp (python)</dep>
+      <dep>fastapi (python)</dep>
+      <dep>pydantic (python)</dep>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    - Use `yt-dlp` for downloading (available in backend requirements).
+    - Run download as a background task to avoid blocking the API.
+    - Save files to `videos_output/raw`.
+    - Handle errors gracefully and update job status.
+    - No existing download logic found in `projeto_cortes`, so implement in backend or new module.
+  </constraints>
+  <interfaces>
+    <interface>
+      <name>POST /api/jobs</name>
+      <kind>REST Endpoint</kind>
+      <signature>POST /api/jobs { url: string }</signature>
+      <path>backend/main.py</path>
+    </interface>
+  </interfaces>
+  <tests>
+    <standards>
+      Use `pytest` for backend testing. Mock `yt-dlp` to avoid actual network requests during tests.
+    </standards>
+    <locations>
+      backend/tests/
+    </locations>
+    <ideas>
+      - Test `POST /api/jobs` with valid URL (mocks download).
+      - Test `POST /api/jobs` with invalid URL.
+      - Test job status transition from QUEUED to DOWNLOADING to DOWNLOADED.
+      - Test error handling when download fails.
+    </ideas>
+  </tests>
+</story-context>

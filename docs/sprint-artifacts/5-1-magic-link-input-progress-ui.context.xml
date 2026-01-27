@@ -1,0 +1,116 @@
+<story-context id=".bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>5</epicId>
+    <storyId>5.1</storyId>
+    <title>Magic Link Input & Progress UI</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-05</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/5-1-magic-link-input-progress-ui.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>a sleek interface to input the YouTube link and watch the "Transparent AI Pipeline"</iWant>
+    <soThat>I feel confident the system is working</soThat>
+    <tasks>
+- [ ] Task 1: Implement Input Component (AC: 1, 2)
+- [ ] Task 2: Implement Pipeline Tracker Component (AC: 3)
+- [ ] Task 3: Implement Polling Logic (AC: 4, 5)
+- [ ] Task 4: Integration & State Management (AC: 5)
+- [ ] Task 5: Testing (AC: 1-5)
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+1. **Input Interface**: The dashboard must provide a prominent input field for the YouTube URL and a "Generate" button.
+2. **Job Submission**: Clicking "Generate" must submit the URL to `POST /api/jobs` and receive a Job ID.
+3. **Pipeline Tracker**: The UI must display a "Pipeline Tracker" component that visualizes the current stage (Downloading -> Transcribing -> Analyzing -> Cutting -> Captioning).
+4. **Real-time Progress**: The UI must poll `GET /api/jobs/{id}` (e.g., every 2 seconds) and update the tracker and progress bar based on the response.
+5. **State Handling**: The UI must handle `QUEUED`, `PROCESSING`, `COMPLETED`, and `FAILED` states, displaying appropriate messages or visual cues.
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/ux-design-specification.md</path>
+        <title>UX Design Specification</title>
+        <section>2. Core User Experience</section>
+        <snippet>The defining experience is the effortless transformation. The user performs one simple action—pasting a YouTube link—and watches as the system magically produces polished, ready-to-post content.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>API Contracts</section>
+        <snippet>POST /api/jobs: { "url": "..." } -> { "job_id": "123", "status": "QUEUED" }. GET /api/jobs/{id} returns full Job Model.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>Product Requirements Document</title>
+        <section>Functional Requirements</section>
+        <snippet>FR3: Users can view real-time status updates of the pipeline. FR8: The system orchestrates the sequential execution of: Download -> Transcribe -> Cut -> Caption.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <item>
+        <path>backend/orchestrator.py</path>
+        <kind>class</kind>
+        <symbol>JobOrchestrator</symbol>
+        <lines>51-250</lines>
+        <reason>Contains the logic for job processing and status updates which the UI must reflect.</reason>
+      </item>
+      <item>
+        <path>backend/orchestrator.py</path>
+        <kind>class</kind>
+        <symbol>JobManager</symbol>
+        <lines>6-40</lines>
+        <reason>Manages job state in memory.</reason>
+      </item>
+      <item>
+        <path>carbonclip-ai/package.json</path>
+        <kind>config</kind>
+        <symbol>dependencies</symbol>
+        <lines>11-16</lines>
+        <reason>Frontend dependencies including React and Lucide.</reason>
+      </item>
+    </code>
+    <dependencies>
+      <dep ecosystem="npm">react</dep>
+      <dep ecosystem="npm">lucide-react</dep>
+      <dep ecosystem="npm">@google/genai</dep>
+      <dep ecosystem="pip">fastapi</dep>
+      <dep ecosystem="pip">uvicorn</dep>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint>Frontend must use Shadcn UI components (Input, Button, Progress, Card).</constraint>
+    <constraint>Polling interval should be around 2 seconds.</constraint>
+    <constraint>Must handle CORS if running on different ports (already configured in backend).</constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <name>POST /api/jobs</name>
+      <kind>REST</kind>
+      <signature>POST /api/jobs { url: string } -> { job_id: string, status: string }</signature>
+      <path>backend/main.py</path>
+    </interface>
+    <interface>
+      <name>GET /api/jobs/{id}</name>
+      <kind>REST</kind>
+      <signature>GET /api/jobs/{id} -> Job</signature>
+      <path>backend/main.py</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>Manual testing is required for UI interactions. Verify job submission and progress updates visually.</standards>
+    <locations>carbonclip-ai/src/components</locations>
+    <ideas>
+      <idea>Submit a valid YouTube URL and verify job creation.</idea>
+      <idea>Observe the pipeline tracker updating as the backend processes the job.</idea>
+      <idea>Verify that polling stops when the job is completed or failed.</idea>
+    </ideas>
+  </tests>
+</story-context>

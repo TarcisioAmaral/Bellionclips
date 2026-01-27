@@ -1,0 +1,70 @@
+services:
+  whisperx-api-server-cuda:
+    image: whisperx-api-server-cuda
+    build:
+      context: .
+      dockerfile: Dockerfile.cuda
+    # -------------------------------------------------------
+    # FIX: This section is required to pass the GPU to Docker
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # -------------------------------------------------------
+    command: uvicorn --factory whisperx_api_server.main:create_app
+    ports:
+      - 9000:8000
+    volumes:
+      - hugging_face_cache:/root/.cache/huggingface
+      - torch_cache:/root/.cache/torch
+    environment:
+      # --- AJUSTES IMPORTANTES PRA SUA GPU ---
+      # Opção atual: large-v3-turbo com int8 (bom balanceamento VRAM/qualidade)
+      - WHISPER__MODEL=deepdml/faster-whisper-large-v3-turbo-ct2
+      - WHISPER__COMPUTE_TYPE=int8
+
+      # Sempre em GPU
+      - WHISPER__INFERENCE_DEVICE=cuda
+      - WHISPER__DEVICE_INDEX=0
+
+      # Batch menor pra caber na VRAM
+      - BATCH_SIZE=8
+
+      # Mantém um job por vez
+      - MAX_CONCURRENT_TRANSCRIPTIONS=1
+
+      # Opcional: controlar cache de alinhamento/diarização
+      - ALIGNMENT__CACHE=true
+      - DIARIZATION__CACHE=true
+
+      # Idioma padrão
+      - DEFAULT_LANGUAGE=pt
+
+  whisperx-api-server-cpu:
+    image: whisperx-api-server-cpu
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu
+    command: uvicorn --factory whisperx_api_server.main:create_app
+    ports:
+      # Changed to 9001 to avoid conflict if you ever run both services
+      - 9001:8000
+    volumes:
+      - hugging_face_cache:/root/.cache/huggingface
+      - torch_cache:/root/.cache/torch
+    environment:
+      - WHISPER__MODEL=deepdml/faster-whisper-large-v3-turbo-ct2
+      - WHISPER__COMPUTE_TYPE=int8
+      - WHISPER__INFERENCE_DEVICE=cpu
+      - BATCH_SIZE=2
+      - MAX_CONCURRENT_TRANSCRIPTIONS=1
+      - ALIGNMENT__CACHE=true
+      - DIARIZATION__CACHE=true
+      - DEFAULT_LANGUAGE=pt
+
+volumes:
+  hugging_face_cache:
+  torch_cache:

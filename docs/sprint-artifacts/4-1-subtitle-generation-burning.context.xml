@@ -1,0 +1,133 @@
+<story-context id="docs/sprint-artifacts/4-1-subtitle-generation-burning.context.xml" v="1.0">
+  <metadata>
+    <epicId>4</epicId>
+    <storyId>4.1</storyId>
+    <title>Subtitle Generation & Burning</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-05</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/4-1-subtitle-generation-burning.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>the clips to have accurate, burned-in subtitles</iWant>
+    <soThat>they are ready for social media</soThat>
+    <tasks>
+- [ ] Task 1: Implement Captioning Service (AC: 1, 2, 3)
+  - [ ] Create `backend/services/captioning.py`
+  - [ ] Adapt logic from `projeto_captions/caption_generator.py` to work as a service
+  - [ ] Ensure font loading and style application works within the service context
+  - [ ] Handle MoviePy v1.0.3 compatibility if needed
+- [ ] Task 2: Update Job State Machine (AC: 5)
+  - [ ] Update `JobStatus` enum in `backend/models/schemas.py` to include `CAPTIONING` and `COMPLETED`
+- [ ] Task 3: Integrate into Orchestrator (AC: 1, 4, 5)
+  - [ ] Update `backend/orchestrator.py` to call `CaptioningService` after cutting is complete
+  - [ ] Ensure files are saved to `videos_output/final`
+- [ ] Task 4: Testing (AC: 1-5)
+  - [ ] Create `backend/tests/test_captioning_integration.py`
+  - [ ] Verify successful caption burning and file generation
+  - [ ] Verify state transitions
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+1. **Captioning Invocation**: The Orchestrator should invoke `projeto_captions` logic for each generated video clip.
+2. **Timestamp Generation**: Word-level timestamps must be generated for the subtitles.
+3. **Subtitle Burning**: Text must be burned onto the video using the defined style (font, color, position).
+4. **Final Output**: The final video files with burned-in subtitles must be saved to `videos_output/final`.
+5. **State Updates**: The job status must transition correctly (e.g., `CUT_READY` -> `CAPTIONING` -> `COMPLETED`).
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>Epic Breakdown</title>
+        <section>Epic 4: Captioning & Final Export</section>
+        <snippet>Goal: Apply subtitles to the clips using projeto_captions and finalize the output. Story 4.1: Subtitle Generation & Burning.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Epic to Architecture Mapping</section>
+        <snippet>E4: Captioning Integration -> projeto_captions -> Generates and burns subtitles onto the final clips.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Implementation Patterns</section>
+        <snippet>Pipeline: Each step (Transcribe, Cut, Caption) is wrapped in try/catch. Failures update the Job Status to FAILED.</snippet>
+      </doc>
+      <doc>
+        <path>docs/sprint-artifacts/3-2-video-cutting-with-moviepy-v2.md</path>
+        <title>Previous Story (3.2)</title>
+        <section>Dev Notes</section>
+        <snippet>Learnings: Blocking I/O in Async Context is acceptable for MVP. MoviePy v1.0.3 is installed, adapt accordingly.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <item>
+        <path>projeto_captions/caption_generator.py</path>
+        <kind>logic_source</kind>
+        <symbol>CaptionGenerator</symbol>
+        <reason>Contains the core logic for drawing text on frames, calculating bounding boxes, and applying animations (pop effect). Should be adapted/reused in the new service.</reason>
+      </item>
+      <item>
+        <path>backend/services/analysis.py</path>
+        <kind>pattern_source</kind>
+        <symbol>AnalysisService</symbol>
+        <reason>Reference implementation for a service class in the backend. Shows error handling and logging patterns.</reason>
+      </item>
+      <item>
+        <path>backend/services/cutting.py</path>
+        <kind>pattern_source</kind>
+        <symbol>CuttingService</symbol>
+        <reason>Reference implementation for video processing service. Shows MoviePy usage and file handling.</reason>
+      </item>
+      <item>
+        <path>backend/orchestrator.py</path>
+        <kind>integration_point</kind>
+        <symbol>JobOrchestrator.process_job</symbol>
+        <reason>The main pipeline loop where the new CaptioningService must be called after CuttingService.</reason>
+      </item>
+      <item>
+        <path>backend/models/schemas.py</path>
+        <kind>data_model</kind>
+        <symbol>JobStatus</symbol>
+        <reason>Enum needs to be updated to include CAPTIONING and COMPLETED statuses.</reason>
+      </item>
+    </code>
+    <dependencies>
+      <dep>moviepy==1.0.3 (Constraint from requirements.txt)</dep>
+      <dep>Pillow (Used by caption_generator.py)</dep>
+      <dep>numpy (Used by caption_generator.py)</dep>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint>Must use MoviePy v1.0.3 compatible methods (e.g., subclip instead of subclipped).</constraint>
+    <constraint>Must follow the Modular Monolith architecture: Service logic in backend/services/, invoked by Orchestrator.</constraint>
+    <constraint>Blocking I/O in the orchestrator is acceptable for this MVP phase (single job processing).</constraint>
+    <constraint>Output files must be saved to videos_output/final.</constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <name>CaptioningService.add_captions</name>
+      <kind>Function Signature (Proposed)</kind>
+      <signature>def add_captions(self, video_path: str, transcript: List[Dict], job_id: str) -> str: ...</signature>
+      <path>backend/services/captioning.py</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>Integration tests should verify the end-to-end flow of the service. Use a dummy video and mock the actual caption generation if it's too slow, or use a very short clip for real testing.</standards>
+    <locations>backend/tests/</locations>
+    <ideas>
+      <idea>Test captioning a 5-second dummy video and verify output file exists.</idea>
+      <idea>Test state transition from CUT_READY to CAPTIONING to COMPLETED.</idea>
+      <idea>Test error handling if font file is missing.</idea>
+    </ideas>
+  </tests>
+</story-context>

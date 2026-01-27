@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<story-context id="6-1-postgresql-database-integration" v="1.0">
+  <metadata>
+    <epicId>6</epicId>
+    <storyId>1</storyId>
+    <title>PostgreSQL Database Integration</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-17</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/6-1-postgresql-database-integration.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>Developer</asA>
+    <iWant>to migrate from in-memory storage to PostgreSQL</iWant>
+    <soThat>user data, jobs, and clips persist across server restarts</soThat>
+    <tasks>
+      <task id="1">PostgreSQL Setup - Install PG16, create database, configure .env</task>
+      <task id="2">Dependencies Installation - Add sqlalchemy, asyncpg, alembic</task>
+      <task id="3">Database Connection Module - Create database.py with async engine</task>
+      <task id="4">SQLAlchemy Models - Create db_models.py with User, Job, Clip, CreditTransaction</task>
+      <task id="5">Alembic Setup - Initialize migrations, create initial schema</task>
+      <task id="6">Refactor JobManager - Migrate from dict to PostgreSQL</task>
+      <task id="7">Integration Testing - Test CRUD operations and persistence</task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">PostgreSQL 16 installed and running with database bellionclips_dev</criterion>
+    <criterion id="AC2">SQLAlchemy models exist for User, Job, Clip, CreditTransaction</criterion>
+    <criterion id="AC3">JobManager uses PostgreSQL instead of in-memory dict</criterion>
+    <criterion id="AC4">All existing API endpoints work without breaking changes</criterion>
+    <criterion id="AC5">Jobs and clips persist across server restarts</criterion>
+    <criterion id="AC6">Database connection uses SSL in production mode (configurable)</criterion>
+    <criterion id="AC7">Alembic migrations set up for schema versioning</criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Data Architecture</section>
+        <snippet>Current state uses In-Memory + File System for job tracking. Job Model defined as Pydantic with id, youtube_url, status, progress, clips, created_at.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>State Management</section>
+        <snippet>Simple job tracking using file-based persistence (JSON) for MVP; scalable to Redis later. This story migrates to PostgreSQL.</snippet>
+      </doc>
+      <doc>
+        <path>brain/implementation_plan.md</path>
+        <title>Implementation Plan</title>
+        <section>Schema SQL Final</section>
+        <snippet>Complete SQL schema for users, jobs, clips, credit_transactions tables with proper FKs, indexes, and JSONB fields.</snippet>
+      </doc>
+      <doc>
+        <path>brain/database-analysis-report.md</path>
+        <title>Database Analysis Report</title>
+        <section>PostgreSQL Recommendation</section>
+        <snippet>PostgreSQL selected for JSONB support, ACID compliance, and compatibility with FastAPI via SQLAlchemy/asyncpg.</snippet>
+      </doc>
+    </docs>
+    
+    <code>
+      <file>
+        <path>backend/orchestrator.py</path>
+        <kind>service</kind>
+        <symbol>JobManager</symbol>
+        <lines>8-54</lines>
+        <reason>Current in-memory implementation to be refactored. Key methods: __init__, create_job, get_job, update_job_status</reason>
+      </file>
+      <file>
+        <path>backend/orchestrator.py</path>
+        <kind>service</kind>
+        <symbol>JobOrchestrator</symbol>
+        <lines>64-349</lines>
+        <reason>Uses JobManager for all persistence. Must maintain compatibility after refactor.</reason>
+      </file>
+      <file>
+        <path>backend/models/schemas.py</path>
+        <kind>model</kind>
+        <symbol>Job</symbol>
+        <lines>88-102</lines>
+        <reason>Current Pydantic Job model. SQLAlchemy model must match these fields for backward compatibility.</reason>
+      </file>
+      <file>
+        <path>backend/models/schemas.py</path>
+        <kind>model</kind>
+        <symbol>Clip</symbol>
+        <lines>75-86</lines>
+        <reason>Current Pydantic Clip model. SQLAlchemy model must include all these fields.</reason>
+      </file>
+      <file>
+        <path>backend/models/schemas.py</path>
+        <kind>enum</kind>
+        <symbol>JobStatus</symbol>
+        <lines>60-73</lines>
+        <reason>Job status enum. Should be preserved in DB as VARCHAR, not PostgreSQL enum for flexibility.</reason>
+      </file>
+      <file>
+        <path>backend/main.py</path>
+        <kind>entrypoint</kind>
+        <symbol>app</symbol>
+        <lines>1-50</lines>
+        <reason>FastAPI app initialization. Add startup/shutdown events for DB connection.</reason>
+      </file>
+    </code>
+    
+    <dependencies>
+      <python>
+        <current>
+          <package name="fastapi" version="0.115.6" />
+          <package name="pydantic" version="2.11.9" />
+          <package name="uvicorn" version="0.34.0" />
+          <package name="python-dotenv" version="1.1.1" />
+        </current>
+        <toAdd>
+          <package name="sqlalchemy" version="2.0+" note="ORM for database operations" />
+          <package name="asyncpg" version="0.29+" note="Async PostgreSQL driver" />
+          <package name="alembic" version="1.13+" note="Database migrations" />
+          <package name="psycopg2-binary" version="2.9+" note="PostgreSQL adapter for sync operations if needed" />
+        </toAdd>
+      </python>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint id="C1" source="docs/architecture.md">Maintain backward compatibility with existing API endpoints</constraint>
+    <constraint id="C2" source="docs/architecture.md">Use async operations for database access (asyncpg)</constraint>
+    <constraint id="C3" source="brain/database-analysis-report.md">Store credentials in .env file, never commit to git</constraint>
+    <constraint id="C4" source="docs/architecture.md">Follow snake_case for Python, PascalCase for classes</constraint>
+    <constraint id="C5" source="story">user_id FK is nullable to maintain backward compatibility with existing jobs</constraint>
+    <constraint id="C6" source="story">Use JSONB for analysis_data, transcript, and metadata fields</constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <name>JobManager.create_job</name>
+      <kind>method</kind>
+      <signature>def create_job(youtube_url: str, clip_duration_min: Optional[int], clip_duration_max: Optional[int], caption_style: str, aspect_ratio: str) -> Job</signature>
+      <path>backend/orchestrator.py#L13-36</path>
+    </interface>
+    <interface>
+      <name>JobManager.get_job</name>
+      <kind>method</kind>
+      <signature>def get_job(job_id: str) -> Optional[Job]</signature>
+      <path>backend/orchestrator.py#L38-42</path>
+    </interface>
+    <interface>
+      <name>JobManager.update_job_status</name>
+      <kind>method</kind>
+      <signature>def update_job_status(job_id: str, status: JobStatus, error: Optional[str] = None)</signature>
+      <path>backend/orchestrator.py#L44-53</path>
+    </interface>
+    <interface>
+      <name>POST /api/jobs</name>
+      <kind>REST endpoint</kind>
+      <signature>POST /api/jobs { url: string, clip_duration_min?: int, ... } -> { job_id: string, status: string }</signature>
+      <path>backend/routes/jobs.py</path>
+    </interface>
+    <interface>
+      <name>GET /api/jobs/{id}</name>
+      <kind>REST endpoint</kind>
+      <signature>GET /api/jobs/{id} -> Job</signature>
+      <path>backend/routes/jobs.py</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>
+      Use pytest for all tests. Async tests require pytest-asyncio. 
+      Tests should be isolated - use test database or transactions that rollback.
+      Follow existing patterns in backend/tests/ directory.
+    </standards>
+    <locations>
+      <location>backend/tests/</location>
+      <location>backend/tests/test_database.py (NEW)</location>
+      <location>backend/tests/test_job_manager_db.py (NEW)</location>
+    </locations>
+    <ideas>
+      <idea ac="AC1">Test PostgreSQL connection with valid credentials</idea>
+      <idea ac="AC2">Test SQLAlchemy model instantiation and field mapping</idea>
+      <idea ac="AC3">Test JobManager.create_job persists to database</idea>
+      <idea ac="AC3">Test JobManager.get_job retrieves from database</idea>
+      <idea ac="AC4">Integration test: POST /api/jobs creates DB record</idea>
+      <idea ac="AC4">Integration test: GET /api/jobs/{id} returns persisted data</idea>
+      <idea ac="AC5">Test server restart: job created, server stopped, server started, job still retrievable</idea>
+      <idea ac="AC7">Test alembic upgrade/downgrade works correctly</idea>
+    </ideas>
+  </tests>
+</story-context>

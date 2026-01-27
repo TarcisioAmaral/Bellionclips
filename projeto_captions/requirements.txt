@@ -1,0 +1,31 @@
+# WhisperX 3.2.0 (compatível com NumPy 1.x)
+# Deixar whisperx gerenciar suas próprias dependências (faster-whisper, ctranslate2)
+whisperx==3.2.0
+# faster-whisper será instalado automaticamente pelo whisperx==3.2.0
+# ctranslate2 será instalado automaticamente pelo whisperx==3.2.0
+
+# PyTorch ecosystem - versões compatíveis e estáveis
+# IMPORTANTE: Instalar torch e torchvision juntos para evitar incompatibilidades
+# Versões testadas e compatíveis (instaladas juntas):
+torch==2.2.2
+torchvision==0.17.2
+torchaudio==2.2.2
+
+# Video Processing
+moviepy==1.0.3
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# Utilities
+numpy>=1.24.0,<2.0
+scipy>=1.11.0
+python-dotenv>=1.0.0
+requests>=2.28.0
+
+# Alignment models
+# pyannote-audio será gerenciado pelo whisperx==3.2.0 (requer pyannote.audio==3.1.1)
+# lightning será instalado como dependência do pyannote-audio
+
+# Audio
+soundfile>=0.12.1
+librosa>=0.10.0

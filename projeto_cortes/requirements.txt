@@ -1,0 +1,8 @@
+crewai
+moviepy
+opencv-python
+mediapipe
+python-dotenv
+requests
+# Note: torch/torchaudio are now only needed by the WhisperX API server (in Docker)
+# They are no longer required by the viral_cuts pipeline itself

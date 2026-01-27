@@ -1,0 +1,39 @@
+```json
+[
+    {
+        "start_time": 0.03,
+        "end_time": 21.87,
+        "title": "Pessimistas não prosperam",
+        "virality_score": 9,
+        "reasoning": "This clip introduces a compelling argument that catches attention immediately by challenging the audience's beliefs about success and the mindset required to be a business owner. The provocative nature of the statement makes it shareable."
+    },
+    {
+        "start_time": 39.84,
+        "end_time": 45.35,
+        "title": "Venda é o fundamento!",
+        "virality_score": 8,
+        "reasoning": "The urgency in this clip emphasizes that having an organized business means nothing without sales. This straightforward truth resonates with entrepreneurs and is likely to provoke discussions around business fundamentals."
+    },
+    {
+        "start_time": 100.44,
+        "end_time": 104.49,
+        "title": "O marketing que funciona",
+        "virality_score": 7,
+        "reasoning": "The opening of the podcast can hook listeners as it suggests that there is a secret ingredient to moving a company forward, tapping into curiosity about business growth and engagement strategies."
+    },
+    {
+        "start_time": 262.89,
+        "end_time": 267.48,
+        "title": "Cultura Corporativa: O coração do sucesso!",
+        "virality_score": 9,
+        "reasoning": "The focus on corporate culture suggests that it is even more crucial than formal skills, heightening realization about employee engagement and internal company dynamics. Its insightful nature allows for sharing among business audiences."
+    },
+    {
+        "start_time": 582.35,
+        "end_time": 590.29,
+        "title": "Coragem para decisões difíceis",
+        "virality_score": 8,
+        "reasoning": "This segment emphasizes the necessity for business owners to make tough decisions. It resonates deeply with entrepreneurs who struggle with such choices and encourages audience engagement by addressing real-world challenges faced in business."
+    }
+]
+```

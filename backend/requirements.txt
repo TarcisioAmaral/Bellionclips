@@ -1,0 +1,36 @@
+# Backend Orchestrator Requirements - SIMPLIFIED
+# Install FastAPI and basic dependencies first
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+yt-dlp==2023.11.16
+pydantic==2.11.9
+python-dotenv==1.1.1
+aiofiles==23.2.1
+
+# Video processing dependencies
+moviepy==1.0.3
+opencv-python==4.11.0.86
+mediapipe==0.10.18
+requests==2.31.0
+Pillow==10.4.0
+numpy==1.26.4
+scipy==1.11.4
+
+# NOTE: Install crewai separately after these complete:
+# python -m pip install crewai
+
+# Database dependencies (PostgreSQL)
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+alembic==1.14.0
+greenlet==3.1.1
+psycopg2-binary==2.9.11
+
+# Authentication dependencies (Story 6.2)
+authlib==1.3.2
+python-jose[cryptography]==3.3.0
+httpx==0.27.2
+
+# Payment dependencies (Story 6.3)
+stripe==7.9.0

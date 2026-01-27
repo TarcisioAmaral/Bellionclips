@@ -1,0 +1,59 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1764094056.030738    8648 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Initializing SmartCropper...
+Testing with video: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4
+Processing segment 60-70...
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (60 - 70)
+DEBUG: Initial face found at 0.500
+Writing to test_output_tracking.mp4...
+MoviePy - Building video test_output_tracking.mp4.
+MoviePy - Writing audio in test_output_trackingTEMP_MPY_wvf_snd.mp4
+
+chunk:   0%|          | 0/221 [00:00<?, ?it/s, now=None]
+chunk:  48%|####7     | 105/221 [00:00<00:00, 719.21it/s, now=None]
+chunk:  80%|########  | 177/221 [00:00<00:00, 684.91it/s, now=None]
+                                                                   
+MoviePy - Done.
+MoviePy - Writing video test_output_tracking.mp4
+
+
+frame_index:   0%|          | 0/240 [00:00<?, ?it/s, now=None]
+frame_index:   3%|3         | 8/240 [00:00<00:03, 71.89it/s, now=None]
+frame_index:   7%|6         | 16/240 [00:00<00:03, 68.37it/s, now=None]
+frame_index:  10%|9         | 23/240 [00:00<00:03, 62.82it/s, now=None]
+frame_index:  12%|#2        | 30/240 [00:00<00:03, 64.16it/s, now=None]
+frame_index:  15%|#5        | 37/240 [00:00<00:03, 65.24it/s, now=None]
+frame_index:  18%|#8        | 44/240 [00:00<00:02, 66.12it/s, now=None]
+frame_index:  21%|##1       | 51/240 [00:00<00:02, 66.62it/s, now=None]
+frame_index:  24%|##4       | 58/240 [00:00<00:02, 67.04it/s, now=None]
+frame_index:  27%|##7       | 65/240 [00:00<00:02, 66.40it/s, now=None]
+frame_index:  30%|###       | 72/240 [00:01<00:02, 66.10it/s, now=None]
+frame_index:  33%|###2      | 79/240 [00:01<00:02, 65.52it/s, now=None]
+frame_index:  36%|###5      | 86/240 [00:01<00:02, 66.26it/s, now=None]
+frame_index:  39%|###8      | 93/240 [00:01<00:02, 66.40it/s, now=None]
+frame_index:  42%|####1     | 100/240 [00:01<00:02, 66.73it/s, now=None]
+frame_index:  45%|####4     | 107/240 [00:01<00:01, 66.88it/s, now=None]
+frame_index:  48%|####7     | 114/240 [00:01<00:01, 66.97it/s, now=None]
+frame_index:  50%|#####     | 121/240 [00:01<00:01, 66.49it/s, now=None]
+frame_index:  53%|#####3    | 128/240 [00:01<00:01, 65.96it/s, now=None]
+frame_index:  56%|#####6    | 135/240 [00:02<00:01, 66.20it/s, now=None]
+frame_index:  59%|#####9    | 142/240 [00:02<00:01, 65.62it/s, now=None]
+frame_index:  62%|######2   | 149/240 [00:02<00:01, 66.77it/s, now=None]
+frame_index:  65%|######5   | 156/240 [00:02<00:01, 66.93it/s, now=None]
+frame_index:  68%|######7   | 163/240 [00:02<00:01, 67.22it/s, now=None]
+frame_index:  71%|#######   | 170/240 [00:02<00:01, 66.33it/s, now=None]
+frame_index:  74%|#######3  | 177/240 [00:02<00:00, 65.71it/s, now=None]
+frame_index:  77%|#######6  | 184/240 [00:02<00:00, 65.82it/s, now=None]
+frame_index:  80%|#######9  | 191/240 [00:02<00:00, 66.75it/s, now=None]
+frame_index:  82%|########2 | 198/240 [00:02<00:00, 67.27it/s, now=None]
+frame_index:  85%|########5 | 205/240 [00:03<00:00, 67.59it/s, now=None]
+frame_index:  88%|########8 | 212/240 [00:03<00:00, 67.35it/s, now=None]
+frame_index:  91%|#########1| 219/240 [00:03<00:00, 68.04it/s, now=None]
+frame_index:  94%|#########4| 226/240 [00:03<00:00, 67.51it/s, now=None]
+frame_index:  97%|#########7| 233/240 [00:03<00:00, 67.29it/s, now=None]
+frame_index: 100%|##########| 240/240 [00:03<00:00, 66.33it/s, now=None]
+                                                                        
+MoviePy - Done !
+MoviePy - video ready test_output_tracking.mp4
+Processing complete.

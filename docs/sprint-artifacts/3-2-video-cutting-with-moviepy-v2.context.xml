@@ -1,0 +1,110 @@
+<story-context id="3-2-video-cutting-with-moviepy-v2.context" v="1.0">
+  <metadata>
+    <epicId>3</epicId>
+    <storyId>2</storyId>
+    <title>Video Cutting with MoviePy v2</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-05</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/3-2-video-cutting-with-moviepy-v2.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>the system to physically cut the video files based on the selected ranges</iWant>
+    <soThat>I have individual clip files</soThat>
+    <tasks>
+- [ ] **Task 1: Implement Cutting Service (AC: 1, 2, 3)**
+  - [ ] Create `backend/services/cutting.py`.
+  - [ ] Implement `cut_video(video_path, ranges)` function using MoviePy v2.
+  - [ ] **CRITICAL:** Use `VideoFileClip.subclipped()` (or `subclip` if v2 API differs, verify v2 docs/source) and `resize`/`crop` methods.
+  - [ ] Implement 9:16 cropping logic (center crop).
+  - [ ] Ensure output directory `videos_output/clips` exists.
+- [ ] **Task 2: Update Job State Machine (AC: 4)**
+  - [ ] Update `backend/models/schemas.py` to include `CUTTING` and `CUT_READY` statuses.
+  - [ ] Update `backend/orchestrator.py` to handle the transition from `ANALYZED` to `CUTTING`.
+- [ ] **Task 3: Integrate into Orchestrator Pipeline (AC: 1, 5)**
+  - [ ] Add the cutting step to the `JobOrchestrator` process flow.
+  - [ ] Pass the list of time ranges from the Job state to the cutting service.
+  - [ ] Implement error handling.
+- [ ] **Task 4: Testing (AC: 1-5)**
+  - [ ] Create `backend/tests/test_cutting_integration.py`.
+  - [ ] Test with a dummy video file and mock ranges.
+  - [ ] Verify output files are created and have correct dimensions.
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+1.  **Cutting Execution:** The system uses MoviePy v2 to extract video segments based on the time ranges provided by the analysis step.
+2.  **Format Standardization:** Extracted clips are resized/cropped to a 9:16 vertical format (1080x1920) suitable for Shorts/Reels.
+3.  **File Output:** Each clip is saved as an individual `.mp4` file in the `videos_output/clips` directory.
+4.  **State Transitions:**
+    -   Job status transitions to `CUTTING` when the process starts.
+    -   Job status transitions to `CUT_READY` upon successful completion of all cuts.
+5.  **Error Handling:** Failures in cutting (e.g., file not found, codec issues) result in a `FAILED` job status.
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>Epic Breakdown</title>
+        <section>Story 3.2: Video Cutting with MoviePy v2</section>
+        <snippet>Goal: Integrate the core AI logic (CrewAI) to select and cut viral segments. Use MoviePy v2 to extract segments and resize them to 9:16 vertical format.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Video Processing</section>
+        <snippet>Standardizing on MoviePy v2 to resolve existing AttributeError issues and ensure compatibility. Video processing is CPU/GPU intensive. The MVP will process jobs sequentially.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <item>
+        <path>projeto_cortes/src/viral_cuts/editor.py</path>
+        <kind>class</kind>
+        <symbol>SmartCropper</symbol>
+        <lines>6-101</lines>
+        <reason>Contains the core logic for face detection and 9:16 cropping using MoviePy. Should be reused or wrapped by the new service.</reason>
+      </item>
+      <item>
+        <path>backend/services/analysis.py</path>
+        <kind>service</kind>
+        <symbol>AnalysisService</symbol>
+        <lines>20-72</lines>
+        <reason>Shows the pattern for wrapping legacy `projeto_cortes` classes in a new backend service.</reason>
+      </item>
+    </code>
+    <dependencies>
+      <dep key="moviepy">v2.0+</dep>
+      <dep key="mediapipe">latest</dep>
+      <dep key="opencv-python">latest</dep>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    - **MoviePy v2 Compliance:** Must use `subclipped` instead of `subclip` if required by v2, and `resized` instead of `resize`.
+    - **Performance:** Video processing is CPU intensive. Ensure this doesn't block the main event loop (run in threadpool/processpool).
+    - **File Naming:** Use a consistent naming convention for clips, e.g., `job_{id}_clip_{index}.mp4`.
+    - **Output Directory:** `videos_output/clips` must be used.
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <name>SmartCropper.process_video</name>
+      <kind>method</kind>
+      <signature>def process_video(self, input_path, output_path, start_time, end_time)</signature>
+      <path>projeto_cortes/src/viral_cuts/editor.py</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>Integration tests should mock the actual video processing or use very small dummy files to avoid long test runs. Verify file existence and dimensions.</standards>
+    <locations>backend/tests/</locations>
+    <ideas>
+      - Test `cut_video` with a valid video and range -> check output file exists and is 9:16.
+      - Test `cut_video` with invalid video path -> check for proper exception.
+      - Test Orchestrator flow -> check status transitions to CUTTING and CUT_READY.
+    </ideas>
+  </tests>
+</story-context>

@@ -1,0 +1,117 @@
+<story-context id=".bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>1</epicId>
+    <storyId>3</storyId>
+    <title>Frontend-Backend Connection</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-12-04</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/1-3-frontend-backend-connection.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>the React frontend to communicate with the FastAPI backend</iWant>
+    <soThat>I can verify the integration works</soThat>
+    <tasks>
+- [ ] **Task 1: Update Backend (AC: 1, 2)**
+  - [ ] Add `GET /api/health` endpoint to `backend/main.py` (or `routes/health.py` if preferred, but `main.py` is fine for simple endpoint).
+  - [ ] Verify/Update CORS middleware in `backend/main.py` to explicitly allow `http://localhost:3003`.
+- [ ] **Task 2: Update Frontend (AC: 3, 4, 5)**
+  - [ ] Install `axios` (if not present) or use `fetch`.
+  - [ ] Create `src/services/api.ts` with base URL `http://localhost:8002`.
+  - [ ] Add a simple "Health Check" section to `App.tsx` (or a temporary component).
+  - [ ] Implement button click handler to call `api.get('/health')`.
+  - [ ] Display loading state and result (Success/Error).
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+1.  **Health Endpoint:** Backend exposes `GET /api/health` returning `{"status": "healthy"}`.
+2.  **CORS Configuration:** Backend allows requests from `http://localhost:3003`.
+3.  **API Client:** Frontend has a configured API client pointing to the backend (port 8002).
+4.  **UI Integration:** Frontend displays a "Test Connection" button.
+5.  **Success State:** Clicking the button successfully calls the API and displays "Connected" (or the API response).
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture - Integration Points</title>
+        <section>Integration Points</section>
+        <snippet>
+1.  **Frontend <-> Backend:**
+    -   **Protocol:** HTTP/REST.
+    -   **Endpoints:**
+        -   `POST /api/jobs`: Submit a new YouTube URL.
+        -   `GET /api/jobs/{id}`: Poll for status and progress.
+        </snippet>
+      </doc>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>Epic 1: Foundation & Orchestration Core</title>
+        <section>Story 1.3: Frontend-Backend Connection</section>
+        <snippet>
+**As a** User,
+**I want** the React frontend to communicate with the FastAPI backend,
+**So that** I can verify the integration works.
+        </snippet>
+      </doc>
+    </docs>
+    <code>
+      <item>
+        <path>backend/main.py</path>
+        <kind>file</kind>
+        <symbol>app</symbol>
+        <lines>30-42</lines>
+        <reason>Existing CORS configuration and FastAPI app initialization. Needs update for Health endpoint.</reason>
+      </item>
+      <item>
+        <path>carbonclip-ai/vite.config.ts</path>
+        <kind>config</kind>
+        <symbol>server.port</symbol>
+        <lines>9</lines>
+        <reason>Confirms frontend running on port 3003.</reason>
+      </item>
+    </code>
+    <dependencies>
+      <ecosystem name="python">
+        <package>fastapi</package>
+        <package>uvicorn</package>
+      </ecosystem>
+      <ecosystem name="node">
+        <package>react</package>
+        <package>vite</package>
+        <note>axios not installed, use fetch or install axios</note>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+- **Frontend-Backend Communication:** REST API via HTTP.
+- **CORS:** Critical for local development with different ports.
+- **Port Configuration:** Backend: 8002, Frontend: 3003.
+  </constraints>
+  <interfaces>
+    <interface>
+      <name>GET /api/health</name>
+      <kind>REST Endpoint</kind>
+      <signature>GET /api/health -> { "status": "healthy" }</signature>
+      <path>backend/main.py</path>
+    </interface>
+  </interfaces>
+  <tests>
+    <standards>
+Manual verification via UI button. Ensure backend logs show the request and frontend displays the response.
+    </standards>
+    <locations>
+      <location>carbonclip-ai/src/App.tsx</location>
+    </locations>
+    <ideas>
+- Click "Test Connection" button and verify "Connected" message.
+- Check Network tab in browser dev tools for successful 200 OK response.
+- Check Backend console logs for incoming request.
+    </ideas>
+  </tests>
+</story-context>

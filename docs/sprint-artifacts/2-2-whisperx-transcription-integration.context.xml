@@ -1,0 +1,128 @@
+<story-context id=".bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>2</epicId>
+    <storyId>2</storyId>
+    <title>WhisperX Transcription Integration</title>
+    <status>drafted</status>
+    <generatedAt>2025-12-05</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/2-2-whisperx-transcription-integration.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>User</asA>
+    <iWant>the system to transcribe the downloaded video using WhisperX</iWant>
+    <soThat>the AI can analyze the content</soThat>
+    <tasks>
+- [ ] **Task 1: Implement Transcription Logic Integration (AC: 1, 2, 5)**
+  - [ ] Analyze `projeto_cortes/src/viral_cuts/transcriber.py` to understand input/output and dependencies.
+  - [ ] Create `backend/services/transcription.py` (or similar) to wrap this logic.
+  - [ ] Implement the call to WhisperX (direct import or subprocess, consistent with `ADR-001`).
+  - [ ] Ensure output directory `videos_output/transcripts` exists.
+- [ ] **Task 2: Update Job State Machine (AC: 3)**
+  - [ ] Update `backend/models/schemas.py` to include `TRANSCRIBING` and `TRANSCRIBED` statuses.
+  - [ ] Update `backend/orchestrator.py` to handle the transition from `DOWNLOADED` to `TRANSCRIBING`.
+- [ ] **Task 3: Integrate into Orchestrator Pipeline (AC: 3, 4)**
+  - [ ] Add the transcription step to the `JobOrchestrator` process flow.
+  - [ ] Implement error handling to catch exceptions and set `FAILED` status.
+  - [ ] Ensure the transcript path is stored in the Job model/state.
+- [ ] **Task 4: Testing (AC: 1-4)**
+  - [ ] Create integration tests in `backend/tests/test_transcription_integration.py`.
+  - [ ] Verify successful transcription flow with a mock or small video.
+  - [ ] Verify error handling scenarios.
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+1.  **Transcription Execution:** The Orchestrator successfully invokes the WhisperX transcription logic from `projeto_cortes` (reusing `src/viral_cuts/transcriber.py`).
+2.  **Output Generation:** A transcript file (JSON or SRT) is generated and saved to `videos_output/transcripts` (or similar organized path).
+3.  **State Transitions:**
+    -   Job status transitions to `TRANSCRIBING` when the process starts.
+    -   Job status transitions to `TRANSCRIBED` upon successful completion.
+4.  **Error Handling:** Transcription failures (e.g., GPU OOM, missing file) result in a `FAILED` job status and a descriptive error message.
+5.  **Resource Management:** The system attempts to use GPU if available, falling back to CPU or handling errors as per configuration.
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>Epic Breakdown</title>
+        <section>Story 2.2: WhisperX Transcription Integration</section>
+        <snippet>Goal: Implement the first stage of the pipeline: downloading YouTube videos and generating transcripts using the existing projeto_cortes logic.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Integration Points</section>
+        <snippet>The Orchestrator imports projeto_cortes modules directly where possible. If strict isolation is needed, it uses subprocess.run().</snippet>
+      </doc>
+      <doc>
+        <path>docs/PRD.md</path>
+        <title>Product Requirements Document</title>
+        <section>Video Processing Pipeline</section>
+        <snippet>FR12: Transcription: The system uses whisperx to generate a highly accurate, timestamped transcript of the full video.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>projeto_cortes/src/viral_cuts/transcriber.py</path>
+        <kind>module</kind>
+        <symbol>Transcriber</symbol>
+        <lines>9-86</lines>
+        <reason>Core transcription logic to be reused/wrapped.</reason>
+      </artifact>
+      <artifact>
+        <path>backend/orchestrator.py</path>
+        <kind>class</kind>
+        <symbol>JobOrchestrator</symbol>
+        <lines>47-87</lines>
+        <reason>Central orchestrator where the transcription step must be added.</reason>
+      </artifact>
+      <artifact>
+        <path>backend/models/schemas.py</path>
+        <kind>enum</kind>
+        <symbol>JobStatus</symbol>
+        <lines>60-66</lines>
+        <reason>Enum to be updated with TRANSCRIBING and TRANSCRIBED statuses.</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <dependency>
+        <ecosystem>python</ecosystem>
+        <package>whisperx</package>
+        <note>Implicit dependency via projeto_cortes, may require separate installation or API server.</note>
+      </dependency>
+      <dependency>
+        <ecosystem>python</ecosystem>
+        <package>requests</package>
+        <version>2.31.0</version>
+        <note>Used for API calls if WhisperX is running as a service.</note>
+      </dependency>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint>Reuse `src/viral_cuts/transcriber.py` logic.</constraint>
+    <constraint>Ensure WhisperX runs on GPU if available.</constraint>
+    <constraint>Input comes from `videos_output/raw`. Output goes to `videos_output/transcripts`.</constraint>
+    <constraint>Use `JobOrchestrator` pattern for coordination.</constraint>
+  </constraints>
+  <interfaces>
+    <interface>
+      <name>Transcriber.transcribe</name>
+      <kind>method</kind>
+      <signature>def transcribe(self, audio_file: str) -> List[Dict]</signature>
+      <path>projeto_cortes/src/viral_cuts/transcriber.py</path>
+    </interface>
+  </interfaces>
+  <tests>
+    <standards>Follow the integration test pattern established in `backend/tests/test_download_integration.py`. Use `pytest` and mock external calls where appropriate, but prefer integration tests with small artifacts for the orchestrator.</standards>
+    <locations>backend/tests</locations>
+    <ideas>
+      <idea>Test successful transcription flow with a mock audio file.</idea>
+      <idea>Test error handling when WhisperX fails or file is missing.</idea>
+      <idea>Verify state transitions from DOWNLOADED -> TRANSCRIBING -> TRANSCRIBED.</idea>
+    </ideas>
+  </tests>
+</story-context>

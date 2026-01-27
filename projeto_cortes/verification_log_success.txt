@@ -1,0 +1,601 @@
+Starting Viral Cuts SaaS Engine...
+Initializing Transcriber...
+Initialized Transcriber with WhisperX API at http://localhost:9000
+Transcriber initialized successfully!
+Initializing SmartCropper...
+SmartCropper initialized successfully!
+Initializing ViralCutsCrew...
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING:root:Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING:root:Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+ViralCutsCrew initialized successfully!
+Initializing SeoCrew...
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml
+WARNING:root:Agent config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\agents.yaml. Proceeding with empty agent configurations.
+WARNING:root:File not found: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml
+WARNING:root:Task config file not found at C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\src\viral_cuts\config\tasks.yaml. Proceeding with empty task configurations.
+SeoCrew initialized successfully!
+
+Processing C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4...
+Transcribing C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 via WhisperX API...
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1764092083.944040    3828 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Transcription complete. Found 1449 segments.
+Analyzing content for viral clips...
++-------------------------- Crew Execution Started ---------------------------+
+|                                                                             |
+|  Crew Execution Started                                                     |
+|  Name: crew                                                                 |
+|  ID: b6525a86-7c59-4371-a1ed-95375c65483e                                   |
+|  Tool Args:                                                                 |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
++-----------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
++------------------------------ Task Completion ------------------------------+
+|                                                                             |
+|  Task Completed                                                             |
+|  Name: select_viral_clips                                                   |
+|  Agent: Viral Content Expert & Video Editor                                 |
+|                                                                             |
+|  Tool Args:                                                                 |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
+DEBUG: Crew returned type: <class 'crewai.crews.crew_output.CrewOutput'>
++-DEBUG: Crew result: ```json
+[
+    {
+        "start_time": 3.0,
+        "end_time": 21.87,
+        "title": "A Posture of Entrepreneurs: Finding Solutions",
+        "virality_score": 9,
+        "reasoning": "The speaker challenges the audience's mindset about success and problem-solving in entrepreneurship, making it relatable and impactful. The call to find solutions instead of focusing on problems resonates with aspiring entrepreneurs."
+    },
+    {
+        "start_time": 583.90,
+        "end_time": 590.29,
+        "title": "The Burden of Inaction",
+        "virality_score": 8,
+        "reasoning": "This segment highlights the emotional relief of making hard decisions in business, touching on both the weight of indecision and the relief that follows action. It's a potent reminder for entrepreneurs to take necessary risks."
+    },
+    {
+        "start_time": 1098.00,
+        "end_time": 1107.40,
+        "title": "Cash and Culture: The Business Essentials",
+        "virality_score": 8,
+        "reasoning": "The emphasis here is on the fundamental concepts of cash flow and culture, which are crucial for entrepreneurial success. It's straightforward and impactful, providing clear lessons for business owners."
+    },
+    {
+        "start_time": 2925.00,
+        "end_time": 2936.75,
+        "title": "Business Growth Against All Odds",
+        "virality_score": 7,
+        "reasoning": "This segment discusses an example of a successful entrepreneur who thrives in a competitive environment by focusing on a strong culture and execution, inspiring the audience with a real-world success story."
+    },
+    {
+        "start_time": 2934.00,
+        "end_time": 2940.00,
+        "title": "Objective vs. Culture: A Balancing Act",
+        "virality_score": 8,
+        "reasoning": "The speaker highlights the importance of culture being aligned with business objectives, creating a relatable situation for many business owners. This insight is essential for those looking to build a resilient business."
+    }
+]
+```
+-----------------------------DEBUG: Cleaned result: 
+[
+    {
+        "start_time": 3.0,
+        "end_time": 21.87,
+        "title": "A Posture of Entrepreneurs: Finding Solutions",
+        "virality_score": 9,
+        "reasoning": "The speaker challenges the audience's mindset about success and problem-solving in entrepreneurship, making it relatable and impactful. The call to find solutions instead of focusing on problems resonates with aspiring entrepreneurs."
+    },
+    {
+        "start_time": 583.90,
+        "end_time": 590.29,
+        "title": "The Burden of Inaction",
+        "virality_score": 8,
+        "reasoning": "This segment highlights the emotional relief of making hard decisions in business, touching on both the weight of indecision and the relief that follows action. It's a potent reminder for entrepreneurs to take necessary risks."
+    },
+    {
+        "start_time": 1098.00,
+        "end_time": 1107.40,
+        "title": "Cash and Culture: The Business Essentials",
+        "virality_score": 8,
+        "reasoning": "The emphasis here is on the fundamental concepts of cash flow and culture, which are crucial for entrepreneurial success. It's straightforward and impactful, providing clear lessons for business owners."
+    },
+    {
+        "start_time": 2925.00,
+        "end_time": 2936.75,
+        "title": "Business Growth Against All Odds",
+        "virality_score": 7,
+        "reasoning": "This segment discusses an example of a successful entrepreneur who thrives in a competitive environment by focusing on a strong culture and execution, inspiring the audience with a real-world success story."
+    },
+    {
+        "start_time": 2934.00,
+        "end_time": 2940.00,
+        "title": "Objective vs. Culture: A Balancing Act",
+        "virality_score": 8,
+        "reasoning": "The speaker highlights the importance of culture being aligned with business objectives, creating a relatable situation for many business owners. This insight is essential for those looking to build a resilient business."
+    }
+]
+
+ Crew Completion DEBUG: Parsed clips_data type: <class 'list'>
+-----------------------------DEBUG: Parsed clips_data: [{'start_time': 3.0, 'end_time': 21.87, 'title': 'A Posture of Entrepreneurs: Finding Solutions', 'virality_score': 9, 'reasoning': "The speaker challenges the audience's mindset about success and problem-solving in entrepreneurship, making it relatable and impactful. The call to find solutions instead of focusing on problems resonates with aspiring entrepreneurs."}, {'start_time': 583.9, 'end_time': 590.29, 'title': 'The Burden of Inaction', 'virality_score': 8, 'reasoning': "This segment highlights the emotional relief of making hard decisions in business, touching on both the weight of indecision and the relief that follows action. It's a potent reminder for entrepreneurs to take necessary risks."}, {'start_time': 1098.0, 'end_time': 1107.4, 'title': 'Cash and Culture: The Business Essentials', 'virality_score': 8, 'reasoning': "The emphasis here is on the fundamental concepts of cash flow and culture, which are crucial for entrepreneurial success. It's straightforward and impactful, providing clear lessons for business owners."}, {'start_time': 2925.0, 'end_time': 2936.75, 'title': 'Business Growth Against All Odds', 'virality_score': 7, 'reasoning': 'This segment discusses an example of a successful entrepreneur who thrives in a competitive environment by focusing on a strong culture and execution, inspiring the audience with a real-world success story.'}, {'start_time': 2934.0, 'end_time': 2940.0, 'title': 'Objective vs. Culture: A Balancing Act', 'virality_score': 8, 'reasoning': 'The speaker highlights the importance of culture being aligned with business objectives, creating a relatable situation for many business owners. This insight is essential for those looking to build a resilient business.'}]
+-+Found 5 clips. Starting editing and SEO generation...
+
+|                                                                             |
+|  Crew Execution Completed                                                   |
+|  Name: crew                                                                 |
+|  ID: b6525a86-7c59-4371-a1ed-95375c65483e                                   |
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_A_Posture_of_Entrepreneurs_Finding_Solutions_SEO.txt...
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (3.0 - 21.87)|
+  Tool Args:                                                                 |
+|  Final Output: ```json                                                      |
+|  [                                                                          |
+|      {                                                                      |
+|          "start_time": 3.0,                                                 |
+|          "end_time": 21.87,                                                 |
+|          "title": "A Posture of Entrepreneurs: Finding Solutions",          |
+|          "virality_score": 9,                                               |
+|          "reasoning": "The speaker challenges the audience's mindset about  |
+|  success and problem-solving in entrepreneurship, making it relatable and   |
+|  impactful. The call to find solutions instead of focusing on problems      |
+|  resonates with aspiring entrepreneurs."                                    |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 583.90,                                              |
+|          "end_time": 590.29,                                                |
+|          "title": "The Burden of Inaction",                                 |
+|          "virality_score": 8,                                               |
+|          "reasoning": "This segment highlights the emotional relief of      |
+|  making hard decisions in business, touching on both the weight of          |
+|  indecision and the relief that follows action. It's a potent reminder for  |
+|  entrepreneurs to take necessary risks."                                    |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 1098.00,                                             |
+|          "end_time": 1107.40,                                               |
+|          "title": "Cash and Culture: The Business Essentials",              |
+|          "virality_score": 8,                                               |
+|          "reasoning": "The emphasis here is on the fundamental concepts of  |
+|  cash flow and culture, which are crucial for entrepreneurial success.      |
+|  It's straightforward and impactful, providing clear lessons for business   |
+|  owners."                                                                   |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 2925.00,                                             |
+|          "end_time": 2936.75,                                               |
+|          "title": "Business Growth Against All Odds",                       |
+|          "virality_score": 7,                                               |
+|          "reasoning": "This segment discusses an example of a successful    |
+|  entrepreneur who thrives in a competitive environment by focusing on a     |
+|  strong culture and execution, inspiring the audience with a real-world     |
+|  success story."                                                            |
+|      },                                                                     |
+|      {                                                                      |
+|          "start_time": 2934.00,                                             |
+|          "end_time": 2940.00,                                               |
+|          "title": "Objective vs. Culture: A Balancing Act",                 |
+|          "virality_score": 8,                                               |
+|          "reasoning": "The speaker highlights the importance of culture     |
+|  being aligned with business objectives, creating a relatable situation     |
+|  for many business owners. This insight is essential for those looking to   |
+|  build a resilient business."                                               |
+|      }                                                                      |
+|  ]                                                                          |
+|  ```                                                                        |
+|                                                                             |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
++------------------------------ Tracing Status -------------------------------+
+|                                                                             |
+|  Info: Tracing is disabled.                                                 |
+|                                                                             |
+|  To enable tracing, do any one of these:                                    |
+|  ò Set tracing=True in your Crew/Flow code                                  |
+|  ò Set CREWAI_TRACING_ENABLED=true in your project's .env file              |
+|  ò Run: crewai traces enable                                                |
+|                                                                             |
++-----------------------------------------------------------------------------+
++-----------------------------[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\U0001f916' in position 1: character maps to <undefined>
+[CrewAIEventsBus]+- Sync handler error in on_agent_logs_started: 'charmap'---------------------------- codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_llm_call_started: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+Writing to C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_A_Posture_of_Entrepreneurs_Finding_Solutions.mp4...
+MoviePy - Building video C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_A_Posture_of_Entrepreneurs_Finding_Solutions.mp4.
+MoviePy - Writing audio in COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_A_Posture_of_Entrepreneurs_Finding_SolutionsTEMP_MPY_wvf_snd.mp4
+
+chunk:   0%|          | 0/417 [00:00<?, ?it/s, now=None]
+chunk:  25%|##5       | 105/417 [00:00<00:00, 675.12it/s, now=None]
+chunk:  41%|####1     | 173/417 [00:00<00:00, 673.87it/s, now=None]
+chunk:  58%|#####7    | 241/417 [00:00<00:00, 635.95it/s, now=None]
+chunk:  73%|#######3  | 306/417 [00:00<00:00, 529.02it/s, now=None]
+chunk:  87%|########6 | 362/417 [00:00<00:00, 514.94it/s, now=None]
+chunk: 100%|#########9| 415/417 [00:00<00:00, 494.31it/s, now=None]
+                                                                   
+MoviePy - Done.
+MoviePy - Writing video C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_A_Posture_of_Entrepreneurs_Finding_Solutions.mp4
+
+
+frame_index:   0%|          | 0/452 [00:00<?, ?it/s, now=None]
+frame_index:   1%|1         | 6/452 [00:00<00:08, 52.98it/s, now=None]
+frame_index:   3%|2         | 12/452 [00:00<00:08, 50.39it/s, now=None]
+frame_index:   4%|3         | 18/452 [00:00<00:08, 50.06it/s, now=None]
+frame_index:   5%|5         | 24/452 [00:00<00:08, 52.50it/s, now=None]
+frame_index:   7%|6         | 31/452 [00:00<00:07, 55.89it/s, now=None]
+frame_index:   8%|8         | 38/452 [00:00<00:07, 58.58it/s, now=None]
+frame_index:  10%|9         | 45/452 [00:00<00:06, 59.88it/s, now=None]
+frame_index:  12%|#1        | 52/452 [00:00<00:07, 56.82it/s, now=None]
+frame_index:  13%|#2        | 58/452 [00:01<00:07, 53.32it/s, now=None]
+frame_index:  14%|#4        | 64/452 [00:01<00:07, 52.14it/s, now=None]
+frame_index:  15%|#5        | 70/452 [00:01<00:07, 52.10it/s, now=None]
+frame_index:  17%|#6        | 76/452 [00:01<00:07, 52.35it/s, now=None]
+frame_index:  18%|#8        | 82/452 [00:01<00:07, 50.76it/s, now=None]
+frame_index:  19%|#9        | 88/452 [00:01<00:06, 52.46it/s, now=None]
+frame_index:  21%|##        | 94/452 [00:01<00:06, 52.36it/s, now=None]
+frame_index:  22%|##2       | 100/452 [00:01<00:06, 51.09it/s, now=None]
+frame_index:  23%|##3       | 106/452 [00:01<00:06, 51.60it/s, now=None]
+frame_index:  25%|##4       | 112/452 [00:02<00:06, 50.32it/s, now=None]
+frame_index:  26%|##6       | 118/452 [00:02<00:06, 52.34it/s, now=None]
+frame_index:  27%|##7       | 124/452 [00:02<00:06, 54.03it/s, now=None]
+frame_index:  29%|##8       | 130/452 [00:02<00:05, 53.87it/s, now=None]
+frame_index:  30%|###       | 136/452 [00:02<00:05, 54.61it/s, now=None]
+frame_index:  31%|###1      | 142/452 [00:02<00:05, 55.53it/s, now=None]
+frame_index:  33%|###2      | 148/452 [00:02<00:05, 55.67it/s, now=None]
+frame_index:  34%|###4      | 154/452 [00:02<00:05, 54.86it/s, now=None]
+frame_index:  36%|###5      | 161/452 [00:02<00:05, 56.84it/s, now=None]
+frame_index:  37%|###6      | 167/452 [00:03<00:05, 53.44it/s, now=None]
+frame_index:  38%|###8      | 173/452 [00:03<00:05, 54.85it/s, now=None]
+frame_index:  40%|###9      | 179/452 [00:03<00:05, 54.34it/s, now=None]
+[CrewAIEventsBus+-]-------------------------- Sync handler error in on_llm_call_completed: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\u2705' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
++-----------------------------[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_A_Posture_of_Entrepreneurs_Finding_Solutions_SEO.txt
+frame_index:  41%|####      | 185/452 [00:03<00:04, 54.33it/s, now=None]
+frame_index:  42%|####2     | 191/452 [00:03<00:04, 52.63it/s, now=None]
+frame_index:  44%|####3     | 197/452 [00:03<00:04, 51.96it/s, now=None]
+frame_index:  45%|####4     | 203/452 [00:03<00:04, 53.17it/s, now=None]
+frame_index:  46%|####6     | 209/452 [00:03<00:04, 54.74it/s, now=None]
+frame_index:  48%|####7     | 215/452 [00:04<00:04, 53.98it/s, now=None]
+frame_index:  49%|####8     | 221/452 [00:04<00:04, 54.41it/s, now=None]
+frame_index:  50%|#####     | 227/452 [00:04<00:04, 54.07it/s, now=None]
+frame_index:  52%|#####1    | 233/452 [00:04<00:04, 54.55it/s, now=None]
+frame_index:  53%|#####2    | 239/452 [00:04<00:03, 53.31it/s, now=None]
+frame_index:  54%|#####4    | 245/452 [00:04<00:03, 53.91it/s, now=None]
+frame_index:  56%|#####5    | 251/452 [00:04<00:03, 52.62it/s, now=None]
+frame_index:  57%|#####6    | 257/452 [00:04<00:03, 53.46it/s, now=None]
+frame_index:  58%|#####8    | 263/452 [00:04<00:03, 51.82it/s, now=None]
+frame_index:  60%|#####9    | 269/452 [00:05<00:03, 51.88it/s, now=None]
+frame_index:  61%|######1   | 276/452 [00:05<00:03, 53.91it/s, now=None]
+frame_index:  62%|######2   | 282/452 [00:05<00:03, 53.63it/s, now=None]
+frame_index:  64%|######3   | 288/452 [00:05<00:03, 53.66it/s, now=None]
+frame_index:  65%|######5   | 294/452 [00:05<00:02, 54.05it/s, now=None]
+frame_index:  66%|######6   | 300/452 [00:05<00:02, 53.52it/s, now=None]
+frame_index:  68%|######7   | 306/452 [00:05<00:02, 53.08it/s, now=None]
+frame_index:  69%|######9   | 312/452 [00:05<00:02, 54.23it/s, now=None]
+frame_index:  70%|#######   | 318/452 [00:05<00:02, 54.23it/s, now=None]
+frame_index:  72%|#######1  | 324/452 [00:06<00:02, 55.42it/s, now=None]
+frame_index:  73%|#######3  | 330/452 [00:06<00:02, 54.91it/s, now=None]
+frame_index:  74%|#######4  | 336/452 [00:06<00:02, 52.98it/s, now=None]
+frame_index:  76%|#######5  | 342/452 [00:06<00:02, 53.59it/s, now=None]
+frame_index:  77%|#######6  | 348/452 [00:06<00:01, 53.12it/s, now=None]
+frame_index:  78%|#######8  | 354/452 [00:06<00:01, 52.55it/s, now=None]
+frame_index:  80%|#######9  | 360/452 [00:06<00:01, 52.39it/s, now=None]
+frame_index:  81%|########  | 366/452 [00:06<00:01, 52.24it/s, now=None]
+frame_index:  83%|########2 | 373/452 [00:06<00:01, 54.73it/s, now=None]
+frame_index:  84%|########3 | 379/452 [00:07<00:01, 55.63it/s, now=None]
+frame_index:  85%|########5 | 385/452 [00:07<00:01, 56.44it/s, now=None]
+frame_index:  87%|########6 | 391/452 [00:07<00:01, 56.37it/s, now=None]
+frame_index:  88%|########7 | 397/452 [00:07<00:00, 55.67it/s, now=None]
+frame_index:  89%|########9 | 403/452 [00:07<00:00, 56.08it/s, now=None]
+frame_index:  90%|######### | 409/452 [00:07<00:00, 55.84it/s, now=None]
+frame_index:  92%|#########1| 415/452 [00:07<00:00, 55.09it/s, now=None]
+frame_index:  93%|#########3| 421/452 [00:07<00:00, 53.99it/s, now=None]
+frame_index:  94%|#########4| 427/452 [00:07<00:00, 53.70it/s, now=None]
+frame_index:  96%|#########5| 433/452 [00:08<00:00, 53.44it/s, now=None]
+frame_index:  97%|#########7| 439/452 [00:08<00:00, 55.06it/s, now=None]
+frame_index:  98%|#########8| 445/452 [00:08<00:00, 53.95it/s, now=None]
+frame_index: 100%|#########9| 451/452 [00:08<00:00, 53.43it/s, now=None]
+                                                                        
+MoviePy - Done !
+MoviePy - video ready C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_A_Posture_of_Entrepreneurs_Finding_Solutions.mp4
+Generated clip: COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_A_Posture_of_Entrepreneurs_Finding_Solutions.mp4
+Metadata saved: COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_1_A_Posture_of_Entrepreneurs_Finding_Solutions_metadata.txt
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (583.9 - 590.29)
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_The_Burden_of_Inaction_SEO.txt...
++---------------------------[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\u2705' in position 1: character maps to <undefined>
+[+-CrewAIEventsBus] Sync handler error in on_agent_logs_started: --------------------------'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_llm_call_started: 'charmap' codec 
+can't encode character '\u2705' in position 1: character maps to <undefined>
+Writing to C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_The_Burden_of_Inaction.mp4...
+MoviePy - Building video C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_The_Burden_of_Inaction.mp4.
+MoviePy - Writing audio in COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_The_Burden_of_InactionTEMP_MPY_wvf_snd.mp4
+
+chunk:   0%|          | 0/141 [00:00<?, ?it/s, now=None]
+chunk:  74%|#######4  | 105/141 [00:00<00:00, 645.37it/s, now=None]
+                                                                   
+MoviePy - Done.
+MoviePy - Writing video C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_The_Burden_of_Inaction.mp4
+
+
+frame_index:   0%|          | 0/153 [00:00<?, ?it/s, now=None]
+frame_index:   5%|4         | 7/153 [00:00<00:02, 69.84it/s, now=None]
+frame_index:   9%|9         | 14/153 [00:00<00:02, 61.51it/s, now=None]
+frame_index:  14%|#3        | 21/153 [00:00<00:02, 62.69it/s, now=None]
+frame_index:  18%|#8        | 28/153 [00:00<00:02, 61.75it/s, now=None]
+frame_index:  23%|##2       | 35/153 [00:00<00:01, 62.70it/s, now=None]
+frame_index:  27%|##7       | 42/153 [00:00<00:01, 61.75it/s, now=None]
+frame_index:  32%|###2      | 49/153 [00:00<00:01, 59.55it/s, now=None]
+frame_index:  36%|###5      | 55/153 [00:00<00:01, 56.79it/s, now=None]
+frame_index:  40%|###9      | 61/153 [00:01<00:01, 56.02it/s, now=None]
+frame_index:  44%|####3     | 67/153 [00:01<00:01, 55.73it/s, now=None]
+frame_index:  48%|####7     | 73/153 [00:01<00:01, 54.40it/s, now=None]
+frame_index:  52%|#####1    | 79/153 [00:01<00:01, 54.30it/s, now=None]
+frame_index:  56%|#####5    | 85/153 [00:01<00:01, 54.72it/s, now=None]
+frame_index:  59%|#####9    | 91/153 [00:01<00:01, 53.98it/s, now=None]
+frame_index:  63%|######3   | 97/153 [00:01<00:01, 54.35it/s, now=None]
+frame_index:  67%|######7   | 103/153 [00:01<00:00, 54.92it/s, now=None]
+frame_index:  71%|#######1  | 109/153 [00:01<00:00, 55.02it/s, now=None]
+frame_index:  75%|#######5  | 115/153 [00:02<00:00, 53.91it/s, now=None]
+frame_index:  79%|#######9  | 121/153 [00:02<00:00, 53.23it/s, now=None]
+frame_index:  83%|########3 | 127/153 [00:02<00:00, 52.61it/s, now=None]
+frame_index:  87%|########6 | 133/153 [00:02<00:00, 52.63it/s, now=None]
+frame_index:  91%|######### | 139/153 [00:02<00:00, 53.27it/s, now=None]
+frame_index:  95%|#########4| 145/153 [00:02<00:00, 54.32it/s, now=None]
+frame_index:  99%|#########8| 151/153 [00:02<00:00, 53.40it/s, now=None]
+                                                                        
+MoviePy - Done !
+MoviePy - video ready C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_The_Burden_of_Inaction.mp4
+Generated clip: COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_The_Burden_of_Inaction.mp4
+Metadata saved: COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_The_Burden_of_Inaction_metadata.txt
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cash_and_Culture_The_Business_Essentials_SEO.txt...
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (1098.0 - 1107.4)
+[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\U0001f680' in position 0: character maps to <undefined>
++-----------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+Writing to C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cash_and_Culture_The_Business_Essentials.mp4...
+MoviePy - Building video C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cash_and_Culture_The_Business_Essentials.mp4.
+MoviePy - Writing audio in COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cash_and_Culture_The_Business_EssentialsTEMP_MPY_wvf_snd.mp4
+
+chunk:   0%|          | 0/208 [00:00<?, ?it/s, now=None]
+chunk:  50%|#####     | 105/208 [00:00<00:00, 608.14it/s, now=None]
+chunk:  90%|########9 | 187/208 [00:00<00:00, 702.30it/s, now=None]
+                                                                   
+MoviePy - Done.
+MoviePy - Writing video C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cash_and_Culture_The_Business_Essentials.mp4
+
+
+frame_index:   0%|          | 0/225 [00:00<?, ?it/s, now=None]
+frame_index:   4%|3         | 8/225 [00:00<00:03, 71.75it/s, now=None]
+frame_index:   7%|7         | 16/225 [00:00<00:03, 63.74it/s, now=None]
+frame_index:  10%|#         | 23/225 [00:00<00:03, 59.38it/s, now=None]
+frame_index:  13%|#3        | 30/225 [00:00<00:03, 61.73it/s, now=None]
+frame_index:  16%|#6        | 37/225 [00:00<00:03, 59.92it/s, now=None]
+frame_index:  20%|#9        | 44/225 [00:00<00:03, 58.70it/s, now=None]
+frame_index:  22%|##2       | 50/225 [00:00<00:03, 57.48it/s, now=None]
+frame_index:  25%|##4       | 56/225 [00:00<00:02, 56.89it/s, now=None]
+frame_index:  28%|##7       | 62/225 [00:01<00:02, 55.40it/s, now=None]
+frame_index:  30%|###       | 68/225 [00:01<00:02, 56.10it/s, now=None]
+frame_index:  33%|###2      | 74/225 [00:01<00:02, 54.47it/s, now=None]
+frame_index:  36%|###5      | 80/225 [00:01<00:02, 55.33it/s, now=None]
+frame_index:  38%|###8      | 86/225 [00:01<00:02, 55.25it/s, now=None]
+frame_index:  41%|####1     | 93/225 [00:01<00:02, 57.36it/s, now=None]
+frame_index:  44%|####4     | 99/225 [00:01<00:02, 57.16it/s, now=None]
+frame_index:  47%|####6     | 105/225 [00:01<00:02, 54.93it/s, now=None]
+frame_index:  49%|####9     | 111/225 [00:01<00:02, 53.58it/s, now=None]
+frame_index:  52%|#####2    | 117/225 [00:02<00:02, 53.55it/s, now=None]
+frame_index:  55%|#####4    | 123/225 [00:02<00:01, 53.02it/s, now=None]
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\u2705' in position 0: character maps to 
+<undefined>
++-----------------------------[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
++---------------------------[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\u2705'SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_2_The_Burden_of_Inaction_SEO.txt
+ in position 1: character maps to <undefined>
+frame_index:  57%|#####7    | 129/225 [00:02<00:01, 52.83it/s, now=None]
+frame_index:  60%|######    | 135/225 [00:02<00:01, 51.40it/s, now=None]
+frame_index:  63%|######2   | 141/225 [00:02<00:01, 49.23it/s, now=None]
+frame_index:  65%|######5   | 147/225 [00:02<00:01, 50.28it/s, now=None]
+frame_index:  68%|######8   | 153/225 [00:02<00:01, 50.01it/s, now=None]
+frame_index:  71%|#######   | 159/225 [00:02<00:01, 51.46it/s, now=None]
+frame_index:  73%|#######3  | 165/225 [00:03<00:01, 51.59it/s, now=None]
+frame_index:  76%|#######6  | 171/225 [00:03<00:01, 52.00it/s, now=None]
+frame_index:  79%|#######8  | 177/225 [00:03<00:00, 52.66it/s, now=None]
+frame_index:  81%|########1 | 183/225 [00:03<00:00, 52.74it/s, now=None]
+frame_index:  84%|########4 | 189/225 [00:03<00:00, 53.20it/s, now=None]
+frame_index:  87%|########6 | 195/225 [00:03<00:00, 52.97it/s, now=None]
+frame_index:  89%|########9 | 201/225 [00:03<00:00, 52.56it/s, now=None]
+frame_index:  92%|#########2| 207/225 [00:03<00:00, 52.68it/s, now=None]
+frame_index:  95%|#########4| 213/225 [00:03<00:00, 52.38it/s, now=None]
+frame_index:  97%|#########7| 219/225 [00:04<00:00, 51.54it/s, now=None]
+frame_index: 100%|##########| 225/225 [00:04<00:00, 50.89it/s, now=None]
+                                                                        
+MoviePy - Done !
+MoviePy - video ready C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cash_and_Culture_The_Business_Essentials.mp4
+Generated clip: COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cash_and_Culture_The_Business_Essentials.mp4
+Metadata saved: COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cash_and_Culture_The_Business_Essentials_metadata.txt
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (2925.0 - 2936.75)
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Business_Growth_Against_All_Odds_SEO.txt...
+[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\U0001f680' in position 0: character maps to <undefined>
++-----------------------------[CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_llm_call_started: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+Writing to C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Business_Growth_Against_All_Odds.mp4...
+MoviePy - Building video C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Business_Growth_Against_All_Odds.mp4.
+MoviePy - Writing audio in COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Business_Growth_Against_All_OddsTEMP_MPY_wvf_snd.mp4
+
+chunk:   0%|          | 0/260 [00:00<?, ?it/s, now=None]
+chunk:  40%|####      | 105/260 [00:00<00:00, 561.86it/s, now=None]
+chunk:  66%|######5   | 171/260 [00:00<00:00, 601.20it/s, now=None]
+chunk: 100%|#########9| 259/260 [00:00<00:00, 706.66it/s, now=None]
+                                                                   
++-[--------------------------CrewAIEventsBus] Sync handler error in on_llm_call_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\u2705' in position 1: character maps to 
+<undefined>
++-----------------------------[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_3_Cash_and_Culture_The_Business_Essentials_SEO.txt
+MoviePy - Done.
+MoviePy - Writing video C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Business_Growth_Against_All_Odds.mp4
+
+
+frame_index:   0%|          | 0/282 [00:00<?, ?it/s, now=None]
+frame_index:   2%|2         | 7/282 [00:00<00:04, 66.20it/s, now=None]
+frame_index:   5%|4         | 14/282 [00:00<00:04, 62.33it/s, now=None]
+frame_index:   7%|7         | 21/282 [00:00<00:04, 61.74it/s, now=None]
+frame_index:  10%|9         | 28/282 [00:00<00:04, 61.62it/s, now=None]
+frame_index:  12%|#2        | 35/282 [00:00<00:04, 61.34it/s, now=None]
+frame_index:  15%|#4        | 42/282 [00:00<00:03, 62.55it/s, now=None]
+frame_index:  17%|#7        | 49/282 [00:00<00:03, 60.86it/s, now=None]
+frame_index:  20%|#9        | 56/282 [00:00<00:03, 59.83it/s, now=None]
+frame_index:  22%|##1       | 62/282 [00:01<00:03, 56.61it/s, now=None]
+frame_index:  24%|##4       | 68/282 [00:01<00:03, 55.34it/s, now=None]
+frame_index:  26%|##6       | 74/282 [00:01<00:03, 55.99it/s, now=None]
+frame_index:  28%|##8       | 80/282 [00:01<00:03, 55.47it/s, now=None]
+frame_index:  30%|###       | 86/282 [00:01<00:03, 55.52it/s, now=None]
+frame_index:  33%|###2      | 92/282 [00:01<00:03, 55.56it/s, now=None]
+frame_index:  35%|###4      | 98/282 [00:01<00:03, 55.37it/s, now=None]
+frame_index:  37%|###6      | 104/282 [00:01<00:03, 56.19it/s, now=None]
+frame_index:  39%|###9      | 110/282 [00:01<00:03, 55.71it/s, now=None]
+frame_index:  41%|####1     | 116/282 [00:02<00:02, 55.77it/s, now=None]
+frame_index:  44%|####3     | 123/282 [00:02<00:02, 57.20it/s, now=None]
+frame_index:  46%|####5     | 129/282 [00:02<00:02, 56.57it/s, now=None]
+frame_index:  48%|####7     | 135/282 [00:02<00:02, 55.43it/s, now=None]
+frame_index:  50%|#####     | 141/282 [00:02<00:02, 55.49it/s, now=None]
+frame_index:  52%|#####2    | 147/282 [00:02<00:02, 54.91it/s, now=None]
+frame_index:  54%|#####4    | 153/282 [00:02<00:02, 55.67it/s, now=None]
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
++---------------------------[CrewAIEventsBus] Sync handler error in on_crew_completed: SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Business_Growth_Against_All_Odds_SEO.txt
+'charmap' codec 
+can't encode character '\u2705' in position 1: character maps to <undefined>
+frame_index:  56%|#####6    | 159/282 [00:02<00:02, 55.87it/s, now=None]
+frame_index:  59%|#####8    | 165/282 [00:02<00:02, 54.52it/s, now=None]
+frame_index:  61%|######    | 171/282 [00:03<00:01, 55.52it/s, now=None]
+frame_index:  63%|######2   | 177/282 [00:03<00:01, 53.39it/s, now=None]
+frame_index:  65%|######4   | 183/282 [00:03<00:01, 53.90it/s, now=None]
+frame_index:  67%|######7   | 189/282 [00:03<00:01, 54.03it/s, now=None]
+frame_index:  69%|######9   | 195/282 [00:03<00:01, 55.28it/s, now=None]
+frame_index:  71%|#######1  | 201/282 [00:03<00:01, 54.61it/s, now=None]
+frame_index:  73%|#######3  | 207/282 [00:03<00:01, 55.82it/s, now=None]
+frame_index:  76%|#######5  | 213/282 [00:03<00:01, 56.09it/s, now=None]
+frame_index:  78%|#######7  | 219/282 [00:03<00:01, 54.55it/s, now=None]
+frame_index:  80%|#######9  | 225/282 [00:03<00:01, 54.66it/s, now=None]
+frame_index:  82%|########1 | 231/282 [00:04<00:00, 55.70it/s, now=None]
+frame_index:  84%|########4 | 237/282 [00:04<00:00, 54.69it/s, now=None]
+frame_index:  86%|########6 | 243/282 [00:04<00:00, 54.31it/s, now=None]
+frame_index:  88%|########8 | 249/282 [00:04<00:00, 54.77it/s, now=None]
+frame_index:  90%|######### | 255/282 [00:04<00:00, 56.02it/s, now=None]
+frame_index:  93%|#########2| 262/282 [00:04<00:00, 57.08it/s, now=None]
+frame_index:  95%|#########5| 268/282 [00:04<00:00, 56.63it/s, now=None]
+frame_index:  97%|#########7| 274/282 [00:04<00:00, 56.90it/s, now=None]
+frame_index: 100%|#########9| 281/282 [00:04<00:00, 58.79it/s, now=None]
+                                                                        
+MoviePy - Done !
+MoviePy - video ready C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Business_Growth_Against_All_Odds.mp4
+Generated clip: COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Business_Growth_Against_All_Odds.mp4
+Metadata saved: COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_4_Business_Growth_Against_All_Odds_metadata.txt
+Processing clip: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_input\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051.mp4 (2934.0 - 2940.0)
+Starting SEO generation for COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Objective_vs_Culture_A_Balancing_Act_SEO.txt...
++-----------------------------[CrewAIEventsBus] Sync handler error in on_crew_started: 'charmap' codec can't 
+encode character '\U0001f916' in position 1: character maps to <undefined>
+[+-----------------------------CrewAIEventsBus] Sync handler error in on_agent_logs_started: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_llm_call_started: 'charmap' codec 
+can't encode character '\U0001f916' in position 1: character maps to 
+<undefined>
+Writing to C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Objective_vs_Culture_A_Balancing_Act.mp4...
+MoviePy - Building video C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Objective_vs_Culture_A_Balancing_Act.mp4.
+MoviePy - Writing audio in COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Objective_vs_Culture_A_Balancing_ActTEMP_MPY_wvf_snd.mp4
+
+chunk:   0%|          | 0/133 [00:00<?, ?it/s, now=None]
+chunk:  79%|#######8  | 105/133 [00:00<00:00, 624.86it/s, now=None]
+                                                                   
+MoviePy - Done.
+MoviePy - Writing video C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Objective_vs_Culture_A_Balancing_Act.mp4
+
+
+frame_index:   0%|          | 0/144 [00:00<?, ?it/s, now=None]
+frame_index:   5%|4         | 7/144 [00:00<00:02, 66.66it/s, now=None]
+frame_index:  10%|9         | 14/144 [00:00<00:02, 62.34it/s, now=None]
+frame_index:  15%|#4        | 21/144 [00:00<00:01, 62.14it/s, now=None]
+frame_index:  19%|#9        | 28/144 [00:00<00:01, 62.09it/s, now=None]
+frame_index:  24%|##4       | 35/144 [00:00<00:01, 62.53it/s, now=None]
+frame_index:  29%|##9       | 42/144 [00:00<00:01, 63.00it/s, now=None]
+frame_index:  34%|###4      | 49/144 [00:00<00:01, 61.58it/s, now=None]
+frame_index:  39%|###8      | 56/144 [00:00<00:01, 59.02it/s, now=None]
+frame_index:  43%|####3     | 62/144 [00:01<00:01, 58.02it/s, now=None]
+frame_index:  47%|####7     | 68/144 [00:01<00:01, 58.55it/s, now=None]
+frame_index:  51%|#####1    | 74/144 [00:01<00:01, 58.16it/s, now=None]
+frame_index:  56%|#####5    | 80/144 [00:01<00:01, 56.64it/s, now=None]
+frame_index:  60%|#####9    | 86/144 [00:01<00:01, 56.72it/s, now=None]
+frame_index:  64%|######3   | 92/144 [00:01<00:00, 56.43it/s, now=None]
+frame_index:  68%|######8   | 98/144 [00:01<00:00, 56.54it/s, now=None]
+frame_index:  73%|#######2  | 105/144 [00:01<00:00, 58.03it/s, now=None]
+frame_index:  77%|#######7  | 111/144 [00:01<00:00, 57.69it/s, now=None]
+frame_index:  81%|########1 | 117/144 [00:01<00:00, 57.60it/s, now=None]
+frame_index:  85%|########5 | 123/144 [00:02<00:00, 56.88it/s, now=None]
+frame_index:  90%|########9 | 129/144 [00:02<00:00, 57.38it/s, now=None]
+frame_index:  94%|#########3| 135/144 [00:02<00:00, 56.97it/s, now=None]
+frame_index:  98%|#########7| 141/144 [00:02<00:00, 57.81it/s, now=None]
+                                                                        
+MoviePy - Done !
+MoviePy - video ready C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Objective_vs_Culture_A_Balancing_Act.mp4
+Generated clip: COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Objective_vs_Culture_A_Balancing_Act.mp4
+Metadata saved: COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Objective_vs_Culture_A_Balancing_Act_metadata.txt
+
+Video processing complete. Waiting for any remaining SEO tasks...
+[CrewAIEventsBus] Sync handler error in on_llm_call_completed: 'charmap' codec 
+can't encode character '\U0001f680' in position +-0--------------------------: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_agent_logs_execution: 'charmap' 
+codec can't encode character '\u2705' in position 1: character maps to 
+<undefined>
+[CrewAIEventsBus] Sync handler error in on_task_completed: 'charmap' codec 
+can't encode character '\u2705' in position 0: character maps to <undefined>
+[CrewAIEventsBus] Sync handler error in on_crew_completed: 'charmap' codec 
+can't encode character '\U0001f680' in position 0: character maps to 
+<undefined>
+SEO Copy generated: C:\Users\Oasis\Desktop\projetos\BELLION\OpusClip-COPY\pipes\projeto_cortes\videos_output\COMO A CULTURA ORGANIZACIONAL MUDA TUDO NA EMPRESA (Wilson Sß)  O Padrinho Podcast #051_viral_5_Objective_vs_Culture_A_Balancing_Act_SEO.txt
+All processing complete!
